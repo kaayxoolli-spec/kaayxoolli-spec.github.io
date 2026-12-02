@@ -250,6 +250,23 @@ NAV = (f'<nav class="nav" aria-label="Rubriques"><a href="{SITE_URL}/decouvrir.h
        f'<a href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Guide matériaux 2 000 F</a></nav>')
 
 HOME_PROMO_CSS = """<style>
+.hx-rot{display:inline-block;transition:opacity .35s,transform .35s}.hx-rot.out{opacity:0;transform:translateY(10px)}
+.hx-b{transition:transform .2s,box-shadow .2s}.hx-b:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hx-calc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;margin:0 0 22px;backdrop-filter:blur(4px)}
+.hx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.hx-tabs button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.hx-tabs button[aria-selected=true]{background:#F2CD1F;color:#0E2350}
+.hx-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hx-in label{display:grid;gap:4px;font-size:.85em;color:#fff;font-weight:600}
+.hx-in input{font:inherit;font-size:1.2em;font-weight:700;padding:10px 12px;border-radius:10px;border:0;width:100%;box-sizing:border-box}
+.hx-out{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;flex-wrap:wrap}
+.hx-n{font-family:Montserrat,sans-serif;font-weight:800;font-size:3.2em;line-height:1;color:#F2CD1F}
+.hx-u{font-weight:700;font-size:1.1em}
+.hx-d{font-size:.82em;opacity:.8;margin:4px 0 12px}
+.hx-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.hp,.block{animation:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hx-rot,.rv,.hx-b{transition:none}.rv{opacity:1;transform:none}}
 .hx-k{color:#B6E21E;font-weight:700;letter-spacing:.16em;font-size:.8em;margin:4px 0 10px}
 .hero h1 em{font-style:normal}
 .hx-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0 12px}
@@ -275,12 +292,40 @@ HOME_PROMO_CSS = """<style>
 </style>"""
 
 
+HOME_JS = r"""<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var w=['sans te faire avoir','avec les bonnes quantités','avec un vrai ingénieur','sans payer en trop'],i=0,el=document.getElementById('hx-rot');
+if(el&&!R)setInterval(function(){el.classList.add('out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('out')},350)},2600);
+function fmt(n){return Math.round(n).toLocaleString('fr-FR')}
+function count(e,to,ms){if(R){e.textContent=fmt(to);return}var t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/ms);p=1-Math.pow(1-p,3);e.textContent=fmt(to*p);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+document.querySelectorAll('.hx-cnt').forEach(function(e){count(e,+e.dataset.n,1400)});
+var mode='b',A=document.getElementById('hx-a'),B=document.getElementById('hx-b'),N=document.getElementById('hx-n'),U=document.getElementById('hx-u'),D=document.getElementById('hx-d'),L1=document.getElementById('hx-l1'),L2=document.getElementById('hx-l2'),WA=document.getElementById('hx-wa'),last=0;
+var M={b:{l1:'Longueur (m)',l2:'Largeur (m)',a:4,b:4,u:'briques de 15',d:'Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.',
+  f:function(a,b){var S=2*(a+b)*3-0.9*2.1-1.2*1.2;return Math.ceil(Math.ceil(S*12.5)*1.05)},w:function(a,b,r){return 'chambre de '+a+' × '+b+' m : '+r+' briques'}},
+ d:{l1:'Longueur (m)',l2:'Largeur (m)',a:10,b:10,u:'sacs de ciment',d:'Dalle de 15 cm, béton dosé à 350 kg/m³, sacs de 50 kg.',
+  f:function(a,b){return Math.ceil(a*b*0.15*350/50)},w:function(a,b,r){return 'dalle de '+a+' × '+b+' m : '+r+' sacs de ciment'}},
+ c:{l1:'Longueur (m)',l2:'Largeur (m)',a:5,b:4,u:'cartons 60 × 60',d:'+ 10 % pour les coupes, carton de 1,44 m².',
+  f:function(a,b){return Math.ceil(a*b*1.1/1.44)},w:function(a,b,r){return 'carrelage '+a+' × '+b+' m : '+r+' cartons'}}};
+function calc(){var m=M[mode],a=Math.max(0,parseFloat(A.value)||0),b=Math.max(0,parseFloat(B.value)||0),r=(a>0&&b>0)?Math.max(0,m.f(a,b)):0;
+ var from=last;last=r;if(R){N.textContent=fmt(r)}else{var t0=null;(function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/450);N.textContent=fmt(from+(r-from)*p);if(p<1)requestAnimationFrame(st)})(performance.now())}
+ U.textContent=m.u;D.textContent=m.d;
+ WA.href='https://wa.me/221768888000?text='+encodeURIComponent('Bonjour XAMTABAX, DEVIS. Le calculateur du site me donne '+m.w(a,b,fmt(r))+'. Je veux faire vérifier mon devis.');}
+document.querySelectorAll('.hx-tabs button').forEach(function(btn){btn.addEventListener('click',function(){mode=btn.dataset.m;document.querySelectorAll('.hx-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===btn)});L1.textContent=M[mode].l1;L2.textContent=M[mode].l2;A.value=M[mode].a;B.value=M[mode].b;calc()})});
+if(A){A.addEventListener('input',calc);B.addEventListener('input',calc);last=0;calc()}
+if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+ document.querySelectorAll('main .block, main .hp').forEach(function(s){s.classList.add('rv');io.observe(s)})}
+})();
+</script>
+"""
+
+
 def home_promo():
     wa = "https://wa.me/221768888000?text="
     return f"""<section class="hp" aria-labelledby="t-hp">
     <h2 id="t-hp">Le calcul de la semaine</h2>
     <div class="hp-v">
-      <video controls preload="metadata" playsinline src="{SITE_URL}/assets/videos/XT_chambre_4x4_briques.mp4#t=0.5" aria-label="Chambre 4×4 : combien de briques ?"></video>
+      <video autoplay muted loop playsinline controls preload="metadata" src="{SITE_URL}/assets/videos/XT_chambre_4x4_briques.mp4" aria-label="Chambre 4×4 : combien de briques ?"></video>
       <div><h3 style="margin:0 0 6px">Chambre 4×4 : combien de briques ?</h3>
         <p>La vidéo qui a fait plus de 25 000 vues sur TikTok. Une nouvelle vidéo de calcul chaque soir à 19h30.</p>
         <p class="actions"><a class="btn lime small" href="https://www.tiktok.com/@kaay.xool8" rel="noopener">♪ Suivre sur TikTok</a>
@@ -393,14 +438,29 @@ def index_page(rows):
       <a class="ig" href="https://www.instagram.com/{INSTAGRAM}/" rel="noopener">@{INSTAGRAM}</a>
     </div>
     <div class="hx-k">KAAY XOOL · XAMTABAX · XAMXAM ACADEMY</div>
-    <h1>Construis <em>sans te faire avoir</em>.<br>Apprends un métier.<br>Retrouve ce que tu as perdu.</h1>
+    <h1>Construis <em id="hx-rot" class="hx-rot">sans te faire avoir</em>.<br>Apprends un métier.<br>Retrouve ce que tu as perdu.</h1>
     <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
     <div class="hx-btns">
       <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>15 000 F · réponse sur WhatsApp</small></a>
       <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
       <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
     </div>
-    <div class="hx-proof"><span>▶ +25 000 vues sur TikTok</span><span>👷 15 ans de chantiers</span><span>📲 WhatsApp 76 888 80 00</span></div>
+    <div class="hx-proof"><span>▶ +<b class="hx-cnt" data-n="25000">25 000</b> vues sur TikTok</span><span>👥 +<b class="hx-cnt" data-n="1300">1 300</b> abonnés</span><span>👷 <b class="hx-cnt" data-n="15">15</b> ans de chantiers</span></div>
+    <div class="hx-calc" id="hx-calc">
+      <div class="hx-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-m="b">🧱 Briques</button>
+        <button type="button" role="tab" aria-selected="false" data-m="d">🏗️ Dalle</button>
+        <button type="button" role="tab" aria-selected="false" data-m="c">◻️ Carrelage</button>
+      </div>
+      <div class="hx-in">
+        <label><span id="hx-l1">Longueur (m)</span><input id="hx-a" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
+        <label><span id="hx-l2">Largeur (m)</span><input id="hx-b" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
+      </div>
+      <div class="hx-out"><div class="hx-n" id="hx-n">587</div><div class="hx-u" id="hx-u">briques de 15</div></div>
+      <p class="hx-d" id="hx-d">Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.</p>
+      <div class="hx-cta"><a id="hx-wa" class="hx-b hx-y" href="#" rel="noopener"><b>Ton devis dit plus ? Écris DEVIS</b><small>Je le vérifie : 15 000 F</small></a>
+      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>Toutes les quantités</b><small>Guide PDF 2 000 F</small></a></div>
+    </div>
     <p class="hx-lf"><b>Objet perdu ou trouvé ?</b> Cherche parmi les annonces, c'est <span class="free">100 % gratuit</span></p>
     <form class="search" id="search-form" role="search" action="{SITE_URL}/">
       <input id="q" name="q" type="search" placeholder="Téléphone, carte d'identité, Keur Massar…" aria-label="Rechercher une annonce" autocomplete="off">
@@ -490,6 +550,7 @@ def index_page(rows):
     </div>
   </section>
 </main>
+{HOME_JS}
 """ + FOOTER
 
 
