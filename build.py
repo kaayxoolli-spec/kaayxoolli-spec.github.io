@@ -250,6 +250,14 @@ NAV = (f'<nav class="nav" aria-label="Rubriques"><a href="{SITE_URL}/decouvrir.h
        f'<a href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Guide matériaux 2 000 F</a></nav>')
 
 HOME_PROMO_CSS = """<style>
+.hx-k{color:#B6E21E;font-weight:700;letter-spacing:.16em;font-size:.8em;margin:4px 0 10px}
+.hero h1 em{font-style:normal}
+.hx-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0 12px}
+.hx-b{display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:14px 16px;text-decoration:none;font-family:Montserrat,sans-serif}
+.hx-b b{font-size:1.05em}.hx-b small{font-family:Poppins,sans-serif;font-weight:500;font-size:.82em;opacity:.85}
+.hx-y{background:#F2CD1F;color:#0E2350}.hx-w{background:#fff;color:#1E7B3A}.hx-l{background:#B6E21E;color:#13124A}
+.hx-proof{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88em;opacity:.9;margin:4px 0 22px}
+.hx-lf{margin:0 0 8px;font-size:.95em}
 .hp{margin:26px 0 8px}
 .hp h2{margin-bottom:6px}
 .hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}
@@ -270,19 +278,7 @@ HOME_PROMO_CSS = """<style>
 def home_promo():
     wa = "https://wa.me/221768888000?text="
     return f"""<section class="hp" aria-labelledby="t-hp">
-    <h2 id="t-hp">Tu construis ? Tu veux apprendre un métier ?</h2>
-    <p class="lead">Un ingénieur génie civil (15 ans de chantiers) vérifie tes quantités et ton devis, et XAMXAM Academy forme aux métiers, même sans diplôme.</p>
-    <div class="hp-grid">
-      <article class="hp-c hp-xt"><h3>🧮 Contrôle de devis</h3><div class="big">15 000 F</div>
-        <p>Ciment, fer, briques, béton : on recalcule tout et on te signale ce qui est compté en trop.</p>
-        <a class="b" href="{wa}{quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener">💬 Écris DEVIS sur WhatsApp</a></article>
-      <article class="hp-c hp-gd"><h3>📘 Guide « Liste des matériaux »</h3><div class="big">2 000 F</div>
-        <p>Briques pour une chambre, clôture, dalle, poteaux, carrelage : toutes les quantités déjà calculées.</p>
-        <a class="b" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Acheter le guide (PDF)</a></article>
-      <article class="hp-c hp-ac"><h3>🎓 XAMXAM Academy</h3><div class="big">Pas de diplôme ?</div>
-        <p>Pas de problème : électricité, plomberie, solaire, informatique… on apprend en pratiquant, avec une attestation à la fin.</p>
-        <a class="b" href="{SITE_URL}/academy.html">Voir les formations</a></article>
-    </div>
+    <h2 id="t-hp">Le calcul de la semaine</h2>
     <div class="hp-v">
       <video controls preload="metadata" playsinline src="{SITE_URL}/assets/videos/XT_chambre_4x4_briques.mp4#t=0.5" aria-label="Chambre 4×4 : combien de briques ?"></video>
       <div><h3 style="margin:0 0 6px">Chambre 4×4 : combien de briques ?</h3>
@@ -359,9 +355,9 @@ def opts(items):
 
 
 def index_page(rows):
-    title = "Kaay Xool – Objets perdus et trouvés au Sénégal"
-    desc = ("Téléphone, carte d'identité, clés, animal ou personne recherchée : cherchez parmi les annonces "
-            "d'objets perdus et trouvés à Dakar et partout au Sénégal, ou déclarez gratuitement ce que vous avez perdu.")
+    title = "Kaay Xool – contrôle de devis, formations et objets perdus au Sénégal"
+    desc = ("Contrôle de devis par un ingénieur génie civil (15 000 F), guide des matériaux (2 000 F), formations XAMXAM Academy "
+            "avec attestation, et annonces gratuites d'objets perdus et trouvés à Dakar et partout au Sénégal.")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -396,8 +392,16 @@ def index_page(rows):
       <a href="{SITE_URL}/"><img class="logo" src="{SITE_URL}/assets/logo.png" alt="Kaay Xool" width="520" height="332"></a>
       <a class="ig" href="https://www.instagram.com/{INSTAGRAM}/" rel="noopener">@{INSTAGRAM}</a>
     </div>
-    <h1>Perdu ? Trouvé ? <em>Kaay xool</em>, viens voir.</h1>
-    <p>Kaay Xool vous aide à retrouver vos téléphones, papiers, clés, sacs et animaux, à Dakar et partout au Sénégal. <span class="free">100 % gratuit</span></p>
+    <div class="hx-k">KAAY XOOL · XAMTABAX · XAMXAM ACADEMY</div>
+    <h1>Construis <em>sans te faire avoir</em>.<br>Apprends un métier.<br>Retrouve ce que tu as perdu.</h1>
+    <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
+    <div class="hx-btns">
+      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>15 000 F · réponse sur WhatsApp</small></a>
+      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
+      <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
+    </div>
+    <div class="hx-proof"><span>▶ +25 000 vues sur TikTok</span><span>👷 15 ans de chantiers</span><span>📲 WhatsApp 76 888 80 00</span></div>
+    <p class="hx-lf"><b>Objet perdu ou trouvé ?</b> Cherche parmi les annonces, c'est <span class="free">100 % gratuit</span></p>
     <form class="search" id="search-form" role="search" action="{SITE_URL}/">
       <input id="q" name="q" type="search" placeholder="Téléphone, carte d'identité, Keur Massar…" aria-label="Rechercher une annonce" autocomplete="off">
       <button class="btn lime" type="submit">Chercher</button>
