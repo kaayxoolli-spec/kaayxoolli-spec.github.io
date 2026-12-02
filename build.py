@@ -401,7 +401,7 @@ def opts(items):
 
 def index_page(rows):
     title = "Kaay Xool – contrôle de devis, formations et objets perdus au Sénégal"
-    desc = ("Contrôle de devis par un ingénieur génie civil (15 000 F), guide des matériaux (2 000 F), formations XAMXAM Academy "
+    desc = ("Contrôle de devis par un ingénieur génie civil (3 000 F), guide des matériaux (2 000 F), formations XAMXAM Academy "
             "avec attestation, et annonces gratuites d'objets perdus et trouvés à Dakar et partout au Sénégal.")
     ld = {
         "@context": "https://schema.org",
@@ -441,7 +441,7 @@ def index_page(rows):
     <h1>Construis <em id="hx-rot" class="hx-rot">sans te faire avoir</em>.<br>Apprends un métier.<br>Retrouve ce que tu as perdu.</h1>
     <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
     <div class="hx-btns">
-      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>15 000 F · réponse sur WhatsApp</small></a>
+      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>3 000 F · réponse sur WhatsApp</small></a>
       <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
       <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
     </div>
@@ -458,7 +458,7 @@ def index_page(rows):
       </div>
       <div class="hx-out"><div class="hx-n" id="hx-n">587</div><div class="hx-u" id="hx-u">briques de 15</div></div>
       <p class="hx-d" id="hx-d">Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.</p>
-      <div class="hx-cta"><a id="hx-wa" class="hx-b hx-y" href="#" rel="noopener"><b>Ton devis dit plus ? Écris DEVIS</b><small>Je le vérifie : 15 000 F</small></a>
+      <div class="hx-cta"><a id="hx-wa" class="hx-b hx-y" href="#" rel="noopener"><b>Ton devis dit plus ? Écris DEVIS</b><small>Je le vérifie : 3 000 F</small></a>
       <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>Toutes les quantités</b><small>Guide PDF 2 000 F</small></a></div>
     </div>
     <p class="hx-lf"><b>Objet perdu ou trouvé ?</b> Cherche parmi les annonces, c'est <span class="free">100 % gratuit</span></p>
