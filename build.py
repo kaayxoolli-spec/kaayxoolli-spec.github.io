@@ -603,19 +603,26 @@ def xamtabax_page():
         ("Suivi de chantier diaspora", "75 000 F", "/ mois", True,
          ["Visites de contrôle sur ton chantier", "Photos et vidéos chaque semaine", "Rapport clair, sans jargon"],
          "Bonjour XAMTABAX, je construis depuis l'étranger et je veux un suivi de chantier."),
+        ("Guide « Liste des matériaux »", "2 000 F", "PDF", False,
+         ["Briques pour une chambre de 3×3 à 6×8 m", "Clôture, dalle, poteaux et carrelage", "Téléchargement immédiat après paiement"],
+         "https://srzdsqyr.mychariow.online/prd_ui459won"),
         ("Guide « Construire au Sénégal »", "5 000 F", "PDF", False,
          ["15 pages de conseils pratiques", "Prix, dosages, pièges à éviter", "Envoyé directement sur WhatsApp"],
          "Bonjour XAMTABAX, je veux le guide Construire au Sénégal (5 000 F)."),
     ]
+    def btn(m):
+        if m.startswith("http"):
+            return f'<a href="{m}" rel="noopener">📘 Acheter le guide</a>'
+        return f'<a href="{wa_for(m)}" rel="noopener">💬 Commander sur WhatsApp</a>'
     offres_html = "".join(
         f'<article class="xt-offre{" top" if top else ""}"><h3>{e(t)}</h3>'
         f'<div class="xt-prix">{e(p)} <small>{e(u)}</small></div>'
         f'<ul>{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul>'
-        f'<a href="{wa_for(m)}" rel="noopener">💬 Commander sur WhatsApp</a></article>'
+        f'{btn(m)}</article>'
         for t, p, u, top, pts, m in offres)
-    vids = [("XT_fondation_R1_150m2.mp4", "Combien coûte la fondation d'une R+1 de 150 m² ?"),
-            ("XT_tonne_ciment_sacs.mp4", "Une tonne de ciment, c'est combien de sacs ?"),
-            ("XT_conseil1_vol.mp4", "Construire depuis l'étranger : 3 façons dont on te vole")]
+    vids = [("XT_chambre_4x4_briques.mp4", "Chambre 4×4 : combien de briques ? (plus de 25 000 vues)"),
+            ("XT_12_poteaux_ciment.mp4", "12 poteaux de 3 m : combien de sacs de ciment ?"),
+            ("XT_fondation_R1_150m2.mp4", "Combien coûte la fondation d'une R+1 de 150 m² ?")]
     vids_html = "".join(
         f'<figure style="margin:0"><video controls preload="metadata" playsinline src="{SITE_URL}/assets/videos/{f}#t=0.5" '
         f'aria-label="{e(c)}"></video><figcaption style="font-size:.9em;margin-top:6px">{e(c)}</figcaption></figure>'
@@ -750,9 +757,9 @@ ACADEMY_FORMATIONS = [
 
 
 def academy_page():
-    title = "XAMXAM Academy – formations courtes à Tivaouane Peulh (Cité Apix)"
+    title = "XAMXAM Academy – apprends un métier en formation courte, avec attestation"
     desc = ("Pré-inscriptions ouvertes : informatique, bureautique, comptabilité, AutoCAD, topographie, "
-            "électricité et plomberie. Centre de formation près du CEM Apix, Tivaouane Peulh.")
+            "électricité et plomberie. Pas besoin de diplôme : on apprend en pratiquant, attestation à la fin.")
     css = """<style>
 .ac-hero{background:#13124A;color:#fff;padding:40px 0 32px}
 .ac-hero h1{font-family:Montserrat,sans-serif;font-size:clamp(32px,8vw,56px);margin:0}
@@ -804,8 +811,8 @@ document.getElementById('ac-form').addEventListener('submit',function(ev){
   <div class="wrap">
     <p class="crumb"><a href="{SITE_URL}/xamtabax.html" style="color:#d6d8f0">← XAMTABAX</a></p>
     <h1>XAMXAM <span>Academy</span></h1>
-    <span class="ac-tag">Bientôt à la Cité Apix, près du CEM</span>
-    <p>Des formations courtes et pratiques à Tivaouane Peulh, de jour, le soir et le week-end, avec des formateurs de terrain et une attestation à la fin.</p>
+    <span class="ac-tag">Pas de diplôme ? Pas de problème.</span>
+    <p>Des formations courtes et pratiques, de jour, le soir et le week-end, avec des formateurs de terrain. Même si tu n'as jamais été à l'école, tu apprends en pratiquant et tu repars avec une attestation de formation à montrer à tes clients ou à un patron.</p>
     <p><strong>Les pré-inscriptions sont ouvertes, sans paiement.</strong> Inscris-toi pour réserver ta place : on te rappelle dès que la date de ta session est fixée.</p>
   </div>
 </header>
@@ -825,13 +832,13 @@ document.getElementById('ac-form').addEventListener('submit',function(ev){
       <label><input type="checkbox" name="creneau" value="le week-end"> Le week-end</label>
       <label><input type="checkbox" name="creneau" value="le mercredi après-midi"> Le mercredi après-midi</label>
     </div></fieldset>
-    <label>Quartier (facultatif)<input name="quartier" placeholder="Cité Apix, Keur Massar…"></label>
+    <label>Quartier (facultatif)<input name="quartier" placeholder="Ton quartier"></label>
     <p id="ac-err" class="ac-err" role="alert"></p>
     <button type="submit">💬 Envoyer ma pré-inscription sur WhatsApp</button>
     <p class="ac-note">Le bouton ouvre WhatsApp avec ton message déjà écrit : il ne part que quand tu appuies sur Envoyer. Le site ne garde aucune donnée.</p>
   </form>
 </main>
-<footer><div class="wrap"><p>XAMXAM Academy · Tivaouane Peulh, Cité Apix · WhatsApp 76 888 80 00 · kaayxoolli@gmail.com</p></div></footer>
+<footer><div class="wrap"><p>XAMXAM Academy · WhatsApp 76 888 80 00 (écris FORMATION) · kaayxoolli@gmail.com</p></div></footer>
 {js}
 </body>
 </html>
