@@ -246,7 +246,51 @@ def card(a):
 
 NAV = (f'<nav class="nav" aria-label="Rubriques"><a href="{SITE_URL}/decouvrir.html">Découvrir le Sénégal</a>'
        f'<a href="{SITE_URL}/#t-annonces">Objets perdus et trouvés</a><a href="{SITE_URL}/#declarer">Déclarer</a>'
-       f'<a href="{SITE_URL}/xamtabax.html">XAMTABAX Ingénierie</a></nav>')
+       f'<a href="{SITE_URL}/xamtabax.html">XAMTABAX Ingénierie</a><a href="{SITE_URL}/academy.html">XAMXAM Academy</a>'
+       f'<a href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Guide matériaux 2 000 F</a></nav>')
+
+HOME_PROMO_CSS = """<style>
+.hp{margin:26px 0 8px}
+.hp h2{margin-bottom:6px}
+.hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}
+.hp-c{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;color:#fff}
+.hp-c h3{margin:0;font-family:Montserrat,sans-serif;font-size:1.15em}
+.hp-c p{margin:0;opacity:.92}
+.hp-c .big{font-family:Montserrat,sans-serif;font-weight:800;font-size:1.9em;line-height:1}
+.hp-c a.b{margin-top:auto;display:inline-block;text-align:center;font-weight:700;border-radius:10px;padding:12px 14px;text-decoration:none}
+.hp-xt{background:#0E2350}.hp-xt .big{color:#F2CD1F}.hp-xt a.b{background:#F2CD1F;color:#0E2350}
+.hp-gd{background:#1E7B3A}.hp-gd .big{color:#fff}.hp-gd a.b{background:#fff;color:#1E7B3A}
+.hp-ac{background:#13124A}.hp-ac .big{color:#B6E21E}.hp-ac a.b{background:#B6E21E;color:#13124A}
+.hp-v{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;margin-top:16px;background:#F4F6FB;border-radius:16px;padding:14px}
+.hp-v video{width:100%;border-radius:12px;background:#0E2350}
+@media(max-width:640px){.hp-v{grid-template-columns:1fr}}
+</style>"""
+
+
+def home_promo():
+    wa = "https://wa.me/221768888000?text="
+    return f"""<section class="hp" aria-labelledby="t-hp">
+    <h2 id="t-hp">Tu construis ? Tu veux apprendre un métier ?</h2>
+    <p class="lead">Un ingénieur génie civil (15 ans de chantiers) vérifie tes quantités et ton devis, et XAMXAM Academy forme aux métiers, même sans diplôme.</p>
+    <div class="hp-grid">
+      <article class="hp-c hp-xt"><h3>🧮 Contrôle de devis</h3><div class="big">15 000 F</div>
+        <p>Ciment, fer, briques, béton : on recalcule tout et on te signale ce qui est compté en trop.</p>
+        <a class="b" href="{wa}{quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener">💬 Écris DEVIS sur WhatsApp</a></article>
+      <article class="hp-c hp-gd"><h3>📘 Guide « Liste des matériaux »</h3><div class="big">2 000 F</div>
+        <p>Briques pour une chambre, clôture, dalle, poteaux, carrelage : toutes les quantités déjà calculées.</p>
+        <a class="b" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Acheter le guide (PDF)</a></article>
+      <article class="hp-c hp-ac"><h3>🎓 XAMXAM Academy</h3><div class="big">Pas de diplôme ?</div>
+        <p>Pas de problème : électricité, plomberie, solaire, informatique… on apprend en pratiquant, avec une attestation à la fin.</p>
+        <a class="b" href="{SITE_URL}/academy.html">Voir les formations</a></article>
+    </div>
+    <div class="hp-v">
+      <video controls preload="metadata" playsinline src="{SITE_URL}/assets/videos/XT_chambre_4x4_briques.mp4#t=0.5" aria-label="Chambre 4×4 : combien de briques ?"></video>
+      <div><h3 style="margin:0 0 6px">Chambre 4×4 : combien de briques ?</h3>
+        <p>La vidéo qui a fait plus de 25 000 vues sur TikTok. Une nouvelle vidéo de calcul chaque soir à 19h30.</p>
+        <p class="actions"><a class="btn lime small" href="https://www.tiktok.com/@kaay.xool8" rel="noopener">♪ Suivre sur TikTok</a>
+        <a class="btn small" href="{SITE_URL}/xamtabax.html">Tous les services XAMTABAX</a></p></div>
+    </div>
+  </section>"""
 
 
 def fiche_card(f):
@@ -328,7 +372,7 @@ def index_page(rows):
                                  "query-input": "required name=search_term_string"}},
         ],
     }
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + HOME_PROMO_CSS
     counts = {k: sum(1 for r in rows if r["type"] == k) for k in TYPES}
     types = f'<button type="button" class="chip" data-t="" aria-pressed="true">Toutes les annonces</button>' + "".join(
         f'<button type="button" class="chip" data-t="{k}" aria-pressed="false">{v[0]} ({counts[k]})</button>' for k, v in TYPES.items())
@@ -364,6 +408,7 @@ def index_page(rows):
 </header>
 
 <main class="wrap">
+  {home_promo()}
   <section aria-labelledby="t-annonces">
     <h2 id="t-annonces">Les annonces</h2>
     <div class="filters">
