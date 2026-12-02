@@ -303,6 +303,8 @@ document.querySelectorAll('.hx-cnt').forEach(function(e){count(e,+e.dataset.n,14
 var mode='b',A=document.getElementById('hx-a'),B=document.getElementById('hx-b'),N=document.getElementById('hx-n'),U=document.getElementById('hx-u'),D=document.getElementById('hx-d'),L1=document.getElementById('hx-l1'),L2=document.getElementById('hx-l2'),WA=document.getElementById('hx-wa'),last=0;
 var M={b:{l1:'Longueur (m)',l2:'Largeur (m)',a:4,b:4,u:'briques de 15',d:'Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.',
   f:function(a,b){var S=2*(a+b)*3-0.9*2.1-1.2*1.2;return Math.ceil(Math.ceil(S*12.5)*1.05)},w:function(a,b,r){return 'chambre de '+a+' × '+b+' m : '+r+' briques'}},
+ t:{l1:'Longueur (m)',l2:'Largeur (m)',a:4,b:4,u:'BTC 22 × 10,5 × 5,4 cm',d:'Briques de terre comprimée, mur de 10,5 cm (68 au m²), murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.',
+  f:function(a,b){var S=2*(a+b)*3-0.9*2.1-1.2*1.2;return Math.ceil(Math.ceil(S*68)*1.05)},w:function(a,b,r){return 'chambre de '+a+' × '+b+' m en BTC : '+r+' BTC'}},
  d:{l1:'Longueur (m)',l2:'Largeur (m)',a:10,b:10,u:'sacs de ciment',d:'Dalle de 15 cm, béton dosé à 350 kg/m³, sacs de 50 kg.',
   f:function(a,b){return Math.ceil(a*b*0.15*350/50)},w:function(a,b,r){return 'dalle de '+a+' × '+b+' m : '+r+' sacs de ciment'}},
  c:{l1:'Longueur (m)',l2:'Largeur (m)',a:5,b:4,u:'cartons 60 × 60',d:'+ 10 % pour les coupes, carton de 1,44 m².',
@@ -449,6 +451,7 @@ def index_page(rows):
     <div class="hx-calc" id="hx-calc">
       <div class="hx-tabs" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-m="b">🧱 Briques</button>
+        <button type="button" role="tab" aria-selected="false" data-m="t">🟫 BTC</button>
         <button type="button" role="tab" aria-selected="false" data-m="d">🏗️ Dalle</button>
         <button type="button" role="tab" aria-selected="false" data-m="c">◻️ Carrelage</button>
       </div>
