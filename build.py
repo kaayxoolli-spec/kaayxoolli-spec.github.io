@@ -597,9 +597,9 @@ def xamtabax_page():
     def wa_for(msg):
         return "https://wa.me/221768888000?text=" + quote(msg)
     offres = [
-        ("Contrôle de devis", "15 000 F", "", False,
+        ("Contrôle de devis", "3 000 F", "", False,
          ["Quantités recalculées (ciment, fer, béton)", "Lignes gonflées signalées", "Réponse sous 24 h sur WhatsApp"],
-         "Bonjour XAMTABAX, je veux faire contrôler mon devis (15 000 F)."),
+         "Bonjour XAMTABAX, je veux faire contrôler mon devis (3 000 F)."),
         ("Suivi de chantier diaspora", "75 000 F", "/ mois", True,
          ["Visites de contrôle sur ton chantier", "Photos et vidéos chaque semaine", "Rapport clair, sans jargon"],
          "Bonjour XAMTABAX, je construis depuis l'étranger et je veux un suivi de chantier."),
@@ -685,9 +685,9 @@ def xamtabax_afrique_page():
     def wa_for(msg):
         return "https://wa.me/221768888000?text=" + quote(msg)
     offres = [
-        ("Contrôle de devis", "15 000 F", "CFA", False,
+        ("Contrôle de devis", "3 000 F", "CFA", False,
          ["Envoie ton devis et ton plan", "Quantités recalculées (ciment, fer, béton, briques)", "Lignes gonflées signalées, réponse sous 24 à 48 h"],
-         "Bonjour XAMTABAX, je construis en Afrique (pays : ) et je veux faire contrôler mon devis (15 000 F)."),
+         "Bonjour XAMTABAX, je construis en Afrique (pays : ) et je veux faire contrôler mon devis (3 000 F)."),
         ("Devis estimatif sur plan", "25 000 à 50 000 F", "CFA", True,
          ["Quantités poste par poste (fondation, élévation, dalle…)", "Main-d'œuvre et matériaux aux prix de ta ville", "Rapport PDF clair, prix annoncé avant de commencer"],
          "Bonjour XAMTABAX, je construis en Afrique (pays et ville : ) et je veux un devis estimatif à partir de mon plan."),
