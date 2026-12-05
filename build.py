@@ -866,6 +866,10 @@ ACADEMY_FORMATIONS = [
         ("Électricité du bâtiment", "40 h", "60 000 F"),
         ("Plomberie sanitaire", "30 h", "50 000 F"),
     ]),
+    ("Cours en ligne BFEM et Bac S", [
+        ("Maths, physique-chimie et SVT – BFEM", "en ligne, le soir et le week-end", "prix sur demande"),
+        ("Maths, physique-chimie et SVT – Bac S", "en ligne, le soir et le week-end", "prix sur demande"),
+    ]),
 ]
 
 
@@ -896,6 +900,17 @@ def academy_page():
 .ac-form button{font:inherit;font-weight:700;background:#25D366;color:#06301a;border:0;border-radius:12px;padding:14px;cursor:pointer;font-size:1.05em}
 .ac-err{color:#b3261e;font-weight:600;min-height:1.2em;margin:0}
 .ac-note{font-size:.9em;color:#5d6278}
+.ac-cta{display:inline-block;background:#25D366;color:#06301a;font-weight:700;border-radius:12px;padding:13px 18px;text-decoration:none;margin:8px 8px 0 0}
+.ac-cta.alt{background:transparent;color:#fff;border:2px solid #B6E21E}
+.ac-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;counter-reset:st;padding:0;list-style:none}
+.ac-steps li{background:#13124A;color:#fff;border-radius:14px;padding:16px 16px 16px 62px;position:relative;counter-increment:st}
+.ac-steps li:before{content:counter(st);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#B6E21E;color:#13124A;font-weight:800;display:grid;place-items:center}
+.ac-steps b{display:block;color:#B6E21E}
+.ac-faq details{background:#F4F5FB;border-radius:12px;padding:12px 16px;margin:8px 0}
+.ac-faq summary{font-weight:700;color:#13124A;cursor:pointer}
+.ac-faq p{margin:8px 0 0;color:#4a4f6a}
+.ac-prof{background:#F4F5FB;border:2px dashed #13124A;border-radius:16px;padding:20px;margin:30px 0}
+.ac-prof a{color:#13124A;font-weight:700}
 </style>"""
     blocks = ""
     opts_html = ""
@@ -927,9 +942,18 @@ document.getElementById('ac-form').addEventListener('submit',function(ev){
     <span class="ac-tag">Pas de diplôme ? Pas de problème.</span>
     <p>Des formations courtes et pratiques, de jour, le soir et le week-end, avec des formateurs de terrain. Même si tu n'as jamais été à l'école, tu apprends en pratiquant et tu repars avec une attestation de formation à montrer à tes clients ou à un patron.</p>
     <p><strong>Les pré-inscriptions sont ouvertes, sans paiement.</strong> Inscris-toi pour réserver ta place : on te rappelle dès que la date de ta session est fixée.</p>
+    <p><strong>Nouveau :</strong> cours en ligne pour le BFEM et le Bac S (maths, physique-chimie, SVT), le soir et le week-end.</p>
+    <a class="ac-cta" href="#inscription">✍️ Me pré-inscrire</a><a class="ac-cta alt" href="https://wa.me/221768888000?text={quote('FORMATION – je veux des informations sur XAMXAM Academy')}">💬 Poser une question</a>
   </div>
 </header>
 <main class="wrap">
+  <h2>Comment ça marche</h2>
+  <ol class="ac-steps">
+    <li><b>Tu te pré-inscris</b>Avec le formulaire plus bas ou sur WhatsApp (écris FORMATION). C'est gratuit.</li>
+    <li><b>On te rappelle</b>Dès que ton groupe est complet, on te donne la date, l'horaire et le lieu (ou le lien du cours en ligne).</li>
+    <li><b>Tu apprends en pratiquant</b>Petits groupes, exercices concrets, un formateur qui connaît le terrain.</li>
+    <li><b>Tu reçois ton attestation</b>À la fin de la formation, à montrer à un patron ou à tes clients.</li>
+  </ol>
   <h2>Les formations</h2>
   <p class="ac-note">Prix de lancement, attestation comprise. Groupes de 8 à 12 personnes.</p>
   {blocks}
@@ -950,6 +974,19 @@ document.getElementById('ac-form').addEventListener('submit',function(ev){
     <button type="submit">💬 Envoyer ma pré-inscription sur WhatsApp</button>
     <p class="ac-note">Le bouton ouvre WhatsApp avec ton message déjà écrit : il ne part que quand tu appuies sur Envoyer. Le site ne garde aucune donnée.</p>
   </form>
+  <h2>Questions fréquentes</h2>
+  <div class="ac-faq">
+    <details><summary>Faut-il un diplôme pour s'inscrire ?</summary><p>Non. Les formations sont faites pour apprendre en pratiquant, même sans diplôme. Il faut seulement l'envie d'apprendre et être présent aux séances.</p></details>
+    <details><summary>Est-ce que je reçois une attestation ?</summary><p>Oui. Une attestation de formation XAMXAM Academy est remise à la fin, si tu as suivi les séances et fait les exercices.</p></details>
+    <details><summary>Quand est-ce que je paie ?</summary><p>Rien à payer pour la pré-inscription. Le paiement se fait au démarrage de ta session, par Wave au 76 888 80 00.</p></details>
+    <details><summary>Comment se passent les cours en ligne ?</summary><p>Sur Google Meet, avec un téléphone ou un ordinateur et une connexion Internet. Tu reçois le lien avant chaque séance.</p></details>
+    <details><summary>Où ont lieu les cours sur place ?</summary><p>Le lieu exact t'est communiqué quand ton inscription est confirmée.</p></details>
+  </div>
+  <div class="ac-prof">
+    <h2 style="margin-top:0">Tu veux devenir formateur ou professeur ?</h2>
+    <p>On cherche des formateurs de terrain et des professeurs (maths, physique-chimie, SVT) pour les cours du soir et du week-end, en ligne ou sur place.</p>
+    <p><a href="https://wa.me/221768888000?text={quote('Bonjour, je veux devenir formateur / professeur à XAMXAM Academy. Ma matière : ')}">💬 Envoie ta candidature sur WhatsApp</a> avec ton CV et ton diplôme.</p>
+  </div>
 </main>
 <footer><div class="wrap"><p>XAMXAM Academy · WhatsApp 76 888 80 00 (écris FORMATION) · kaayxoolli@gmail.com</p></div></footer>
 {js}
