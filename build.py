@@ -160,7 +160,7 @@ def headline(a):
 
 
 TABS = [("🏠 Accueil", "/", ("/",)),
-        ("🔎 Objets trouvés", "/#t-annonces", ("/annonce/", "/objets-perdus/")),
+        ("🔎 Objets trouvés", "/objets-trouves.html", ("/annonce/", "/objets-perdus/", "/objets-trouves")),
         ("🏗️ XAMTABAX", "/xamtabax.html", ("/xamtabax",)),
         ("🎓 XAMXAM Academy", "/academy.html", ("/academy",)),
         ("🔑 Kaay FAYE", "/kaay-faye.html", ("/kaay-faye",)),
@@ -264,7 +264,7 @@ def card(a):
 
 
 NAV = (f'<nav class="nav" aria-label="Rubriques"><a href="{SITE_URL}/decouvrir.html">Découvrir le Sénégal</a>'
-       f'<a href="{SITE_URL}/#t-annonces">Objets perdus et trouvés</a><a href="{SITE_URL}/#declarer">Déclarer</a>'
+       f'<a href="{SITE_URL}/objets-trouves.html#t-annonces">Objets perdus et trouvés</a><a href="{SITE_URL}/objets-trouves.html#declarer">Déclarer</a>'
        f'<a href="{SITE_URL}/xamtabax.html">XAMTABAX Ingénierie</a><a href="{SITE_URL}/academy.html">XAMXAM Academy</a>'
        f'<a href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener">Guide matériaux 2 000 F</a></nav>')
 
@@ -398,7 +398,7 @@ def decouvrir_page():
 </header>
 
 <main class="wrap">
-  <p class="crumb"><a href="{SITE_URL}/">← Objets perdus et trouvés</a></p>
+  <p class="crumb"><a href="{SITE_URL}/objets-trouves.html">← Objets perdus et trouvés</a></p>
   <section aria-labelledby="t-vitrine">
     <h2 id="t-vitrine">Découvrir le Sénégal</h2>
     <div class="filters"><div class="chips" id="dcats" role="group" aria-label="Rubrique">{chips}</div></div>
@@ -420,21 +420,77 @@ def opts(items):
     return "".join(f"<option>{e(x)}</option>" for x in items)
 
 
-def index_page(rows):
-    title = "Kaay Xool – contrôle de devis, formations et objets perdus au Sénégal"
-    desc = ("Contrôle de devis par un ingénieur génie civil (3 000 F), guide des matériaux (2 000 F), formations XAMXAM Academy "
-            "avec attestation, et annonces gratuites d'objets perdus et trouvés à Dakar et partout au Sénégal.")
+HOME_CSS = """<style>
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:8px 0 30px}
+.hm-c{display:flex;flex-direction:column;gap:6px;background:#F4F5FB;border-radius:16px;padding:18px;text-decoration:none;color:#13124A;border-top:6px solid var(--c,#13124A);transition:transform .2s,box-shadow .2s}
+.hm-c:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(19,18,74,.15)}
+.hm-c .ic{font-size:30px}.hm-c h3{margin:0;font-size:1.15em}.hm-c p{margin:0;color:#4a4f6a;flex:1}
+.hm-c .go{font-weight:700;color:#1E7B3A}
+.hm-intro{font-size:1.05em;color:#4a4f6a;max-width:720px}
+</style>"""
+
+HOME_RUBRIQUES = [
+    ("🏗️", "XAMTABAX Ingénierie", "/xamtabax.html", "#B6E21E",
+     "Contrôle de devis (3 000 F), calculateur de briques et de ciment, suivi de chantier, même depuis l'étranger.", "Construire sans se faire avoir"),
+    ("🎓", "XAMXAM Academy", "/academy.html", "#13124A",
+     "Formations courtes avec attestation, même sans diplôme, et cours en ligne pour le BFEM et le Bac S.", "Apprendre un métier"),
+    ("🔑", "Kaay FAYE", "/kaay-faye.html", "#25D366",
+     "Pour les bailleurs : le loyer payé par Wave ou Orange Money, avec rappels, quittances et point du mois.", "Encaisser ses loyers"),
+    ("🔎", "Objets perdus et trouvés", "/objets-trouves.html", "#f59e0b",
+     "Annonces gratuites partout au Sénégal : cherchez un objet ou déclarez-le en 1 minute.", "Chercher ou déclarer"),
+    ("🌍", "Découvrir le Sénégal", "/decouvrir.html", "#0ea5e9",
+     "Lieux à visiter, lieux saints, cuisine, culture et boutiques.", "Voir la vitrine"),
+]
+
+
+def index_page():
+    title = "Kaay Xool – construire, apprendre, louer et retrouver au Sénégal"
+    desc = ("XAMTABAX : contrôle de devis par un ingénieur génie civil (3 000 F). XAMXAM Academy : formations avec attestation. "
+            "Kaay FAYE : loyers payés par Wave ou Orange Money. Et les annonces gratuites d'objets perdus et trouvés.")
+    cards = "".join(
+        f'<a class="hm-c" style="--c:{col}" href="{SITE_URL}{href}"><span class="ic">{ic}</span><h3>{e(t)}</h3>'
+        f'<p>{e(d)}</p><span class="go">{e(go)} →</span></a>'
+        for ic, t, href, col, d, go in HOME_RUBRIQUES)
+    return head(title, desc, "/", HOME_PROMO_CSS + HOME_CSS) + f"""<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <a href="{SITE_URL}/"><img class="logo" src="{SITE_URL}/assets/logo.png" alt="Kaay Xool" width="520" height="332"></a>
+      <a class="ig" href="https://www.instagram.com/{INSTAGRAM}/" rel="noopener">@{INSTAGRAM}</a>
+    </div>
+    <div class="hx-k">KAAY XOOL · XAMTABAX · XAMXAM ACADEMY · KAAY FAYE</div>
+    <h1>Construis <em id="hx-rot" class="hx-rot">sans te faire avoir</em>.<br>Apprends un métier.<br>Encaisse tes loyers. Retrouve ce que tu as perdu.</h1>
+    <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
+    <div class="hx-btns">
+      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>3 000 F · réponse sur WhatsApp</small></a>
+      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
+      <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Tout Kaay Xool en un coup d'œil</h2>
+  <p class="hm-intro">Choisis une rubrique : chacune a son onglet en haut de la page.</p>
+  <div class="hm-grid">{cards}</div>
+</main>
+{HOME_JS}
+""" + FOOTER
+
+
+def objets_page(rows):
+    title = "Objets perdus et trouvés au Sénégal – annonces gratuites | Kaay Xool"
+    desc = ("Annonces gratuites d'objets perdus et trouvés à Dakar et partout au Sénégal : téléphones, papiers, animaux. "
+            "Déclarez en 1 minute, on publie et on partage. Votre numéro n'est jamais publié.")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "name": "Kaay Xool", "url": SITE_URL + "/", "logo": SITE_URL + "/assets/logo.png",
              "email": EMAIL, "sameAs": [f"https://www.instagram.com/{INSTAGRAM}/"]},
             {"@type": "WebSite", "name": "Kaay Xool", "url": SITE_URL + "/", "inLanguage": "fr",
-             "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}",
+             "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/objets-trouves.html?q={search_term_string}",
                                  "query-input": "required name=search_term_string"}},
         ],
     }
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + HOME_PROMO_CSS
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     counts = {k: sum(1 for r in rows if r["type"] == k) for k in TYPES}
     types = f'<button type="button" class="chip" data-t="" aria-pressed="true">Toutes les annonces</button>' + "".join(
         f'<button type="button" class="chip" data-t="{k}" aria-pressed="false">{v[0]} ({counts[k]})</button>' for k, v in TYPES.items())
@@ -452,49 +508,22 @@ def index_page(rows):
                  'Kaay Xool apparaîtront ici. Vous avez perdu ou trouvé quelque chose ?'
                  '<a class="btn lime" href="#declarer">Déclarer maintenant</a></div><span id="none" hidden></span>')
     quick = "".join(f'<button type="button" data-q="{e(q)}">{e(q)}</button>' for q in QUICK)
-    return head(title, desc, "/", extra) + f"""<header class="hero">
+    return head(title, desc, "/objets-trouves.html", extra) + f"""<header class="hero">
   <div class="wrap">
     <div class="hero-top">
       <a href="{SITE_URL}/"><img class="logo" src="{SITE_URL}/assets/logo.png" alt="Kaay Xool" width="520" height="332"></a>
       <a class="ig" href="https://www.instagram.com/{INSTAGRAM}/" rel="noopener">@{INSTAGRAM}</a>
     </div>
-    <div class="hx-k">KAAY XOOL · XAMTABAX · XAMXAM ACADEMY</div>
-    <h1>Construis <em id="hx-rot" class="hx-rot">sans te faire avoir</em>.<br>Apprends un métier.<br>Retrouve ce que tu as perdu.</h1>
-    <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
-    <div class="hx-btns">
-      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>3 000 F · réponse sur WhatsApp</small></a>
-      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
-      <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
-    </div>
-    <div class="hx-proof"><span>▶ +<b class="hx-cnt" data-n="25000">25 000</b> vues sur TikTok</span><span>👥 +<b class="hx-cnt" data-n="1300">1 300</b> abonnés</span><span>👷 <b class="hx-cnt" data-n="15">15</b> ans de chantiers</span></div>
-    <div class="hx-calc" id="hx-calc">
-      <div class="hx-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-m="b">🧱 Briques</button>
-        <button type="button" role="tab" aria-selected="false" data-m="t">🟫 BTC</button>
-        <button type="button" role="tab" aria-selected="false" data-m="d">🏗️ Dalle</button>
-        <button type="button" role="tab" aria-selected="false" data-m="c">◻️ Carrelage</button>
-      </div>
-      <div class="hx-in">
-        <label><span id="hx-l1">Longueur (m)</span><input id="hx-a" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
-        <label><span id="hx-l2">Largeur (m)</span><input id="hx-b" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
-      </div>
-      <div class="hx-out"><div class="hx-n" id="hx-n">587</div><div class="hx-u" id="hx-u">briques de 15</div></div>
-      <p class="hx-d" id="hx-d">Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.</p>
-      <div class="hx-cta"><a id="hx-wa" class="hx-b hx-y" href="#" rel="noopener"><b>Ton devis dit plus ? Écris DEVIS</b><small>Je le vérifie : 3 000 F</small></a>
-      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>Toutes les quantités</b><small>Guide PDF 2 000 F</small></a></div>
-    </div>
     <p class="hx-lf"><b>Objet perdu ou trouvé ?</b> Cherche parmi les annonces, c'est <span class="free">100 % gratuit</span></p>
-    <form class="search" id="search-form" role="search" action="{SITE_URL}/">
+    <form class="search" id="search-form" role="search" action="{SITE_URL}/objets-trouves.html">
       <input id="q" name="q" type="search" placeholder="Téléphone, carte d'identité, Keur Massar…" aria-label="Rechercher une annonce" autocomplete="off">
       <button class="btn lime" type="submit">Chercher</button>
     </form>
     <div class="quick" id="quick"><span>Recherches fréquentes :</span>{quick}</div>
-    {NAV}
   </div>
 </header>
 
 <main class="wrap">
-  {home_promo()}
   <section aria-labelledby="t-annonces">
     <h2 id="t-annonces">Les annonces</h2>
     <div class="filters">
@@ -535,13 +564,6 @@ def index_page(rows):
     </div>
   </section>
 
-  <section class="block" aria-labelledby="t-decouvrir">
-    <h2 id="t-decouvrir">Découvrir le Sénégal</h2>
-    <p class="lead">Lieux à visiter, lieux saints, cuisine, culture et boutiques : la vitrine du Sénégal par Kaay Xool.</p>
-    <div class="grid">{"".join(fiche_card(f) for f in [x for x in FICHES if x[2]][:3])}</div>
-    <p class="actions" style="margin-top:14px"><a class="btn lime" href="{SITE_URL}/decouvrir.html">Voir toute la vitrine</a></p>
-  </section>
-
   <section class="block" aria-labelledby="t-comment">
     <h2 id="t-comment">Comment ça marche</h2>
     <div class="how">
@@ -572,7 +594,6 @@ def index_page(rows):
     </div>
   </section>
 </main>
-{HOME_JS}
 """ + FOOTER
 
 
@@ -597,7 +618,7 @@ def annonce_page(a):
   </div>
 </header>
 <main class="wrap">
-  <p class="crumb"><a href="{SITE_URL}/">← Toutes les annonces</a></p>
+  <p class="crumb"><a href="{SITE_URL}/objets-trouves.html">← Toutes les annonces</a></p>
   <article class="detail">
     <div class="top"><span class="badge {a['type']}">{TYPES[a['type']][1]}</span><span class="ref">Réf. {e(a['ref'])}</span></div>
     <h1>{e(headline(a))}</h1>
@@ -631,7 +652,7 @@ def city_page(ville, rows):
     else:
         listing = (f'<div class="empty"><b>Aucune annonce à {e(ville)} pour le moment</b>'
                    f'Vous avez perdu ou trouvé quelque chose à {e(ville)} ? Déclarez-le, on publie et on partage pour vous.'
-                   f'<a class="btn lime" href="{SITE_URL}/#declarer">Déclarer gratuitement</a></div>')
+                   f'<a class="btn lime" href="{SITE_URL}/objets-trouves.html#declarer">Déclarer gratuitement</a></div>')
     return head(title, desc, f"/objets-perdus/{slug(ville)}.html") + f"""<header class="hero">
   <div class="wrap">
     <div class="hero-top">
@@ -640,14 +661,14 @@ def city_page(ville, rows):
     </div>
     <h1>Objets perdus et trouvés à <em>{e(ville)}</em></h1>
     <p>{e(intro)}</p>
-    <form class="search" role="search" action="{SITE_URL}/">
+    <form class="search" role="search" action="{SITE_URL}/objets-trouves.html">
       <input name="q" type="search" placeholder="Rechercher partout au Sénégal…" aria-label="Rechercher une annonce" autocomplete="off">
       <button class="btn lime" type="submit">Chercher</button>
     </form>
   </div>
 </header>
 <main class="wrap">
-  <p class="crumb"><a href="{SITE_URL}/">← Toutes les annonces du Sénégal</a></p>
+  <p class="crumb"><a href="{SITE_URL}/objets-trouves.html">← Toutes les annonces du Sénégal</a></p>
   <section aria-labelledby="t-ville">
     <h2 id="t-ville">Annonces à {e(ville)}</h2>
     {listing}
@@ -655,7 +676,7 @@ def city_page(ville, rows):
   <section class="block" aria-labelledby="t-comment">
     <h2 id="t-comment">Perdu quelque chose à {e(ville)} ?</h2>
     <div class="steps">
-      <div class="step"><b>1. Déclarez en 1 minute</b>Quoi, où, quand, et une photo si possible, par le <a href="{SITE_URL}/#declarer">formulaire</a> ou en message privé sur Instagram <a href="https://ig.me/m/{INSTAGRAM}" rel="noopener">@{INSTAGRAM}</a>.</div>
+      <div class="step"><b>1. Déclarez en 1 minute</b>Quoi, où, quand, et une photo si possible, par le <a href="{SITE_URL}/objets-trouves.html#declarer">formulaire</a> ou en message privé sur Instagram <a href="https://ig.me/m/{INSTAGRAM}" rel="noopener">@{INSTAGRAM}</a>.</div>
       <div class="step"><b>2. On publie et on partage</b>Votre annonce arrive sur Kaay Xool et sur notre Instagram, puis circule à {e(ville)}.</div>
       <div class="step"><b>3. Vous retrouvez</b>On met en relation celui qui a perdu et celui qui a trouvé. Ne payez jamais pour récupérer un objet.</div>
     </div>
@@ -725,7 +746,7 @@ def xamtabax_page():
     desc = ("Études, suivi de chantier, assistance au maître d'ouvrage et suivi de chantier pour la diaspora. "
             "Routes, hydraulique, bâtiment, électricité, télécoms, solaire. Dakar, Sénégal.")
     wa = "https://wa.me/221768888000?text=" + "Bonjour%20XAMTABAX%2C%20j%27ai%20un%20projet%20de%20construction"
-    css = XT_CSS
+    css = XT_CSS + HOME_PROMO_CSS
     def wa_for(msg):
         return "https://wa.me/221768888000?text=" + quote(msg)
     offres = [
@@ -777,9 +798,27 @@ def xamtabax_page():
       <a class="xt-mail" href="{SITE_URL}/academy.html">🎓 Formations XAMXAM Academy</a>
       <a class="xt-pdf" href="{SITE_URL}/xamtabax-afrique.html">🌍 Tu construis ailleurs en Afrique ?</a>
     </div>
+    <h2 style="color:#fff;margin:26px 0 10px">Calcule tes matériaux</h2>
+    <div class="hx-calc" id="hx-calc">
+      <div class="hx-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-m="b">🧱 Briques</button>
+        <button type="button" role="tab" aria-selected="false" data-m="t">🟫 BTC</button>
+        <button type="button" role="tab" aria-selected="false" data-m="d">🏗️ Dalle</button>
+        <button type="button" role="tab" aria-selected="false" data-m="c">◻️ Carrelage</button>
+      </div>
+      <div class="hx-in">
+        <label><span id="hx-l1">Longueur (m)</span><input id="hx-a" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
+        <label><span id="hx-l2">Largeur (m)</span><input id="hx-b" type="number" inputmode="decimal" min="1" max="50" step="0.5" value="4"></label>
+      </div>
+      <div class="hx-out"><div class="hx-n" id="hx-n">587</div><div class="hx-u" id="hx-u">briques de 15</div></div>
+      <p class="hx-d" id="hx-d">Murs de 3 m, 1 porte et 1 fenêtre déduites, + 5 % de casse.</p>
+      <div class="hx-cta"><a id="hx-wa" class="hx-b hx-y" href="#" rel="noopener"><b>Ton devis dit plus ? Écris DEVIS</b><small>Je le vérifie : 3 000 F</small></a>
+      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>Toutes les quantités</b><small>Guide PDF 2 000 F</small></a></div>
+    </div>
   </div>
 </header>
 <main class="wrap">
+  {home_promo()}
   <h2>Nos offres</h2>
   <div class="xt-offres">{offres_html}</div>
   <h2>Nos services</h2>
@@ -799,6 +838,7 @@ def xamtabax_page():
   <h2>La plaquette</h2>
   <img class="xt-img" src="{SITE_URL}/assets/xamtabax/plaquette.jpg" alt="Plaquette XAMTABAX Ingénierie" width="1240" height="1754" loading="lazy">
 </main>
+{HOME_JS}
 """ + FOOTER
 
 
@@ -1130,7 +1170,8 @@ def main():
     (OUT / "annonce").mkdir(parents=True)
     (OUT / "objets-perdus").mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
-    (OUT / "index.html").write_text(index_page(rows), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page(), encoding="utf-8")
+    (OUT / "objets-trouves.html").write_text(objets_page(rows), encoding="utf-8")
     (OUT / "decouvrir.html").write_text(decouvrir_page(), encoding="utf-8")
     (OUT / "xamtabax.html").write_text(xamtabax_page(), encoding="utf-8")
     (OUT / "academy.html").write_text(academy_page(), encoding="utf-8")
@@ -1144,10 +1185,11 @@ def main():
     for v in villes:
         (OUT / "objets-perdus" / f"{slug(v)}.html").write_text(city_page(v, rows), encoding="utf-8")
     (OUT / "404.html").write_text(head("Page introuvable | Kaay Xool", "Cette page n'existe pas.", "/404.html")
-                                  + f'<main class="wrap"><h1>Page introuvable</h1><p><a href="{SITE_URL}/">Retour aux annonces</a></p></main>' + FOOTER,
+                                  + f'<main class="wrap"><h1>Page introuvable</h1><p><a href="{SITE_URL}/objets-trouves.html">Retour aux annonces</a></p></main>' + FOOTER,
                                   encoding="utf-8")
     today = date.today().isoformat()
     urls = [f"  <url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod></url>",
+            f"  <url><loc>{SITE_URL}/objets-trouves.html</loc></url>",
             f"  <url><loc>{SITE_URL}/decouvrir.html</loc></url>",
             f"  <url><loc>{SITE_URL}/xamtabax.html</loc></url>",
             f"  <url><loc>{SITE_URL}/academy.html</loc></url>",
