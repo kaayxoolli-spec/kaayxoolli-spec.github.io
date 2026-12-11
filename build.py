@@ -159,6 +159,25 @@ def headline(a):
     return f"{label} : {a['quoi']}" + (f" à {where}" if where else "")
 
 
+TABS = [("🏠 Accueil", "/", ("/",)),
+        ("🔎 Objets trouvés", "/#t-annonces", ("/annonce/", "/objets-perdus/")),
+        ("🏗️ XAMTABAX", "/xamtabax.html", ("/xamtabax",)),
+        ("🎓 XAMXAM Academy", "/academy.html", ("/academy",)),
+        ("🔑 Kaay FAYE", "/kaay-faye.html", ("/kaay-faye",)),
+        ("🌍 Découvrir", "/decouvrir.html", ("/decouvrir",))]
+
+
+def tabbar(path):
+    out = []
+    for label, href, prefixes in TABS:
+        on = (path == "/") if prefixes == ("/",) else any(path.startswith(x) for x in prefixes)
+        cur = ' aria-current="page" class="on"' if on else ""
+        out.append(f'<a href="{SITE_URL}{href}"{cur}>{label}</a>')
+    return '<nav class="tabbar" aria-label="Rubriques du site"><div class="wrap">' + "".join(out) + "</div></nav>\n" + (
+        "<script>(function(){var a=document.querySelector('.tabbar .on');"
+        "if(a){var w=a.parentNode;w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;}})();</script>\n")
+
+
 def head(title, desc, path, extra=""):
     url = SITE_URL + path
     verif = ""
@@ -196,7 +215,7 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="{SITE_URL}/assets/style.css">
 {extra}</head>
 <body>
-"""
+""" + tabbar(path)
 
 
 FOOTER = f"""<footer>

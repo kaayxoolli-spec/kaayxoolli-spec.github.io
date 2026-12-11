@@ -129,3 +129,11 @@ footer p{margin:0 0 8px;max-width:70ch}
 .fiche-ph .cred{position:absolute;right:6px;bottom:6px;font-size:10.5px;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;border-radius:6px}
 .dcat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-text)}
 .fiche .meta span{background:var(--surface-2);border-radius:6px;padding:3px 8px}
+
+/* Barre d'onglets commune à tout le site */
+.tabbar{position:sticky;top:0;z-index:50;background:#0c0b33;border-bottom:1px solid rgba(255,255,255,.12)}
+.tabbar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabbar .wrap::-webkit-scrollbar{display:none}
+.tabbar a{flex:0 0 auto;color:#d6d8f0;text-decoration:none;font:600 14px Poppins,sans-serif;padding:12px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabbar a:hover{color:#fff}
+.tabbar a.on{color:#B6E21E;border-bottom-color:#B6E21E}
