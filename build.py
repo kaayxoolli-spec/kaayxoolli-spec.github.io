@@ -995,6 +995,115 @@ document.getElementById('ac-form').addEventListener('submit',function(ev){
 """
 
 
+def kaayfaye_page():
+    title = "Kaay FAYE – vos loyers payés par Wave ou Orange Money, sans vous déplacer"
+    desc = ("Bailleurs : vos locataires paient le loyer par Wave ou Orange Money directement sur votre compte. "
+            "Rappels, quittances, relances et point du mois. Gratuit 2 mois pour les 10 premiers bailleurs.")
+    css = """<style>
+.kf-hero{background:#13124A;color:#fff;padding:40px 0 32px}
+.kf-hero h1{font-family:Montserrat,sans-serif;font-size:clamp(34px,9vw,60px);margin:0}
+.kf-hero h1 span{color:#B6E21E}
+.kf-hero p{max-width:720px}
+.kf-tag{display:inline-block;background:#B6E21E;color:#13124A;font-weight:700;border-radius:999px;padding:6px 14px;margin:10px 0 4px}
+.kf-cta{display:inline-block;background:#25D366;color:#06301a;font-weight:700;border-radius:12px;padding:13px 18px;text-decoration:none;margin:8px 8px 0 0}
+.kf-cta.alt{background:transparent;color:#fff;border:2px solid #B6E21E}
+.kf-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;counter-reset:st;padding:0;list-style:none}
+.kf-steps li{background:#13124A;color:#fff;border-radius:14px;padding:16px 16px 16px 62px;position:relative;counter-increment:st}
+.kf-steps li:before{content:counter(st);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#B6E21E;color:#13124A;font-weight:800;display:grid;place-items:center}
+.kf-steps b{display:block;color:#B6E21E}
+.kf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.kf-box{background:#F4F5FB;border-left:6px solid #13124A;border-radius:12px;padding:14px 18px}
+.kf-box h3{margin:0 0 6px;color:#13124A}.kf-box ul{margin:0;padding-left:20px;color:#4a4f6a}
+.kf-offer{background:#fff;border:2px solid #1E7B3A;border-radius:16px;padding:18px 20px;margin:24px 0}
+.kf-offer strong{color:#1E7B3A}
+.kf-form{background:#fff;border:2px solid #13124A;border-radius:16px;padding:20px;margin:20px 0 28px;display:grid;gap:14px;max-width:640px}
+.kf-form label{display:grid;gap:6px;font-weight:600;color:#13124A}
+.kf-form input,.kf-form select{font:inherit;padding:11px 12px;border:1.5px solid #b9bdd6;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}
+.kf-form button{font:inherit;font-weight:700;background:#25D366;color:#06301a;border:0;border-radius:12px;padding:14px;cursor:pointer;font-size:1.05em}
+.kf-err{color:#b3261e;font-weight:600;min-height:1.2em;margin:0}
+.kf-note{font-size:.9em;color:#5d6278}
+.kf-faq details{background:#F4F5FB;border-radius:12px;padding:12px 16px;margin:8px 0}
+.kf-faq summary{font-weight:700;color:#13124A;cursor:pointer}
+.kf-faq p{margin:8px 0 0;color:#4a4f6a}
+</style>"""
+    js = """<script>
+document.getElementById('kf-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var f=ev.target, err=document.getElementById('kf-err');
+  var nom=f.nom.value.trim(), tel=f.tel.value.trim(), nb=f.nb.value;
+  if(!nom||!tel||!nb){err.textContent='Merci de remplir le nom, le téléphone et le nombre de logements.';return;}
+  err.textContent='';
+  var msg='LOYER – Bonjour Kaay FAYE, je suis bailleur et je veux essayer le service.\\n'
+   +'Nom : '+nom+'\\nTéléphone : '+tel+'\\nNombre de logements : '+nb
+   +(f.ville.value.trim()?'\\nQuartier / ville des logements : '+f.ville.value.trim():'')
+   +'\\nJe vis : '+f.vis.value;
+  window.location.href='https://wa.me/221768888000?text='+encodeURIComponent(msg);
+});
+</script>"""
+    return head(title, desc, "/kaay-faye.html", css) + f"""<header class="kf-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="{SITE_URL}/xamtabax.html" style="color:#d6d8f0">← XAMTABAX</a></p>
+    <h1>Kaay <span>FAYE</span></h1>
+    <span class="kf-tag">Bailleurs : ne courez plus après le loyer.</span>
+    <p>Vos locataires paient le loyer par <strong>Wave ou Orange Money, directement sur votre compte</strong>. On leur envoie un rappel avant la date, une quittance après le paiement, et on relance poliment en cas de retard. Vous recevez chaque mois un point clair, où que vous soyez, même à l'étranger.</p>
+    <p><strong>Gratuit pendant 2 mois pour les 10 premiers bailleurs.</strong></p>
+    <a class="kf-cta" href="#essai">🏠 Je veux essayer</a><a class="kf-cta alt" href="https://wa.me/221768888000?text={quote('LOYER – je veux des informations sur Kaay FAYE')}">💬 Poser une question</a>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Comment ça marche</h2>
+  <ol class="kf-steps">
+    <li><b>Vous vous inscrivez</b>Vos logements, vos locataires, le loyer et la date, et votre numéro Wave ou Orange Money.</li>
+    <li><b>Le locataire est rappelé</b>3 jours avant la date, il reçoit un message WhatsApp avec le montant et le numéro où payer.</li>
+    <li><b>Il paie sans se déplacer</b>Par Wave ou Orange Money, directement à vous. L'argent ne passe pas par nous.</li>
+    <li><b>Quittance et point du mois</b>Le locataire reçoit sa quittance, vous recevez le point : qui a payé, qui est en retard.</li>
+  </ol>
+  <h2>Ce que chacun y gagne</h2>
+  <div class="kf-two">
+    <div class="kf-box"><h3>Pour le bailleur</h3><ul>
+      <li>Plus besoin d'appeler ou de passer chercher le loyer</li>
+      <li>Moins de retards grâce aux rappels et aux relances</li>
+      <li>Un point clair chaque mois, même depuis l'étranger</li>
+      <li>Les réparations suivies par une entreprise du bâtiment, SECOTRAMI, sur devis</li>
+    </ul></div>
+    <div class="kf-box"><h3>Pour le locataire</h3><ul>
+      <li>Il paie depuis son téléphone, sans se déplacer</li>
+      <li>Aucune application à installer : tout se passe sur WhatsApp</li>
+      <li>Une quittance pour chaque mois payé</li>
+      <li>Un contact pour signaler une panne dans le logement</li>
+    </ul></div>
+  </div>
+  <div class="kf-offer">
+    <h2 style="margin-top:0">L'offre de lancement</h2>
+    <p><strong>2 mois gratuits</strong> pour les 10 premiers bailleurs, sans engagement. Ensuite, un petit pourcentage du loyer, moins cher qu'une agence. Les travaux et réparations sont facturés à part, seulement si vous acceptez le devis.</p>
+  </div>
+  <h2 id="essai">Je veux essayer</h2>
+  <form id="kf-form" class="kf-form" novalidate>
+    <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
+    <label>Téléphone (WhatsApp)<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 000 00 00 ou +33…" required></label>
+    <label>Nombre de logements en location<select name="nb" required><option value="">Choisir</option><option>1</option><option>2 à 5</option><option>6 à 10</option><option>Plus de 10</option></select></label>
+    <label>Quartier ou ville des logements (facultatif)<input name="ville" placeholder="Ex. : Keur Massar, Thiès…"></label>
+    <label>Je vis<select name="vis"><option>au Sénégal</option><option>à l'étranger</option></select></label>
+    <p id="kf-err" class="kf-err" role="alert"></p>
+    <button type="submit">💬 Envoyer ma demande sur WhatsApp</button>
+    <p class="kf-note">Le bouton ouvre WhatsApp avec votre message déjà écrit : il ne part que quand vous appuyez sur Envoyer. Le site ne garde aucune donnée.</p>
+  </form>
+  <h2>Questions fréquentes</h2>
+  <div class="kf-faq">
+    <details><summary>Est-ce que l'argent passe par vous ?</summary><p>Non. Le locataire paie directement sur votre compte Wave ou Orange Money. Nous ne touchons jamais l'argent des loyers.</p></details>
+    <details><summary>Mon locataire doit-il installer une application ?</summary><p>Non. Il reçoit les rappels et sa quittance sur WhatsApp, et il paie avec Wave ou Orange Money, qu'il a déjà.</p></details>
+    <details><summary>Et si un locataire ne paie pas ?</summary><p>On le relance poliment à J+3 puis à J+7, et on vous tient informé. Un litige ou une expulsion reste votre affaire : on vous oriente alors vers un huissier ou un avocat.</p></details>
+    <details><summary>Je vis à l'étranger, est-ce pour moi ?</summary><p>Oui, c'est même fait pour ça : vous suivez vos loyers et l'état de vos logements à distance, avec un point chaque mois.</p></details>
+    <details><summary>Qui fait les réparations ?</summary><p>Si un locataire signale une panne, SECOTRAMI, notre entreprise de travaux, vous envoie un devis. Les travaux ne sont faits que si vous l'acceptez.</p></details>
+  </div>
+</main>
+<footer><div class="wrap"><p>Kaay FAYE · WhatsApp 76 888 80 00 (écris LOYER) · kaayxoolli@gmail.com</p></div></footer>
+{js}
+</body>
+</html>
+"""
+
+
 def main():
     rows = read_rows()
     if OUT.exists():
@@ -1006,6 +1115,7 @@ def main():
     (OUT / "decouvrir.html").write_text(decouvrir_page(), encoding="utf-8")
     (OUT / "xamtabax.html").write_text(xamtabax_page(), encoding="utf-8")
     (OUT / "academy.html").write_text(academy_page(), encoding="utf-8")
+    (OUT / "kaay-faye.html").write_text(kaayfaye_page(), encoding="utf-8")
     (OUT / "xamtabax-afrique.html").write_text(xamtabax_afrique_page(), encoding="utf-8")
     for f in ("japp.html", "japp-hors-ligne.html", "japp-confidentialite.html", "bokkyoon.html", "bokkyoon-sw.js", "bokkyoon-hors-ligne.html", "bokkyoon-confidentialite.html"):
         shutil.copy(ROOT / "pages" / f, OUT / f)
@@ -1022,6 +1132,7 @@ def main():
             f"  <url><loc>{SITE_URL}/decouvrir.html</loc></url>",
             f"  <url><loc>{SITE_URL}/xamtabax.html</loc></url>",
             f"  <url><loc>{SITE_URL}/academy.html</loc></url>",
+            f"  <url><loc>{SITE_URL}/kaay-faye.html</loc></url>",
             f"  <url><loc>{SITE_URL}/xamtabax-afrique.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon-confidentialite.html</loc></url>"] + [
