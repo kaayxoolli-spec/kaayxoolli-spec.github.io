@@ -421,59 +421,54 @@ def opts(items):
 
 
 HOME_CSS = """<style>
-.hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:8px 0 30px}
-.hm-c{display:flex;flex-direction:column;gap:6px;background:#F4F5FB;border-radius:16px;padding:18px;text-decoration:none;color:#13124A;border-top:6px solid var(--c,#13124A);transition:transform .2s,box-shadow .2s}
-.hm-c:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(19,18,74,.15)}
-.hm-c .ic{font-size:30px}.hm-c h3{margin:0;font-size:1.15em}.hm-c p{margin:0;color:#4a4f6a;flex:1}
-.hm-c .go{font-weight:700;color:#1E7B3A}
-.hm-intro{font-size:1.05em;color:#4a4f6a;max-width:720px}
+.hm{min-height:calc(100svh - 46px);display:flex;flex-direction:column;justify-content:center;padding:18px 0 22px}
+.hm .hero-top{margin-bottom:10px}
+.hm-hi{font-family:Montserrat,sans-serif;font-size:clamp(26px,7vw,44px);line-height:1.15;margin:4px 0 8px}
+.hm-hi span{color:#B6E21E}
+.hm-ex{max-width:640px;margin:0 0 16px;color:#e4e6f7;font-size:1.02em}
+.hm-t{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:760px}
+@media(min-width:720px){.hm-t{grid-template-columns:repeat(3,1fr)}}
+.hm-t a{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 12px 11px;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
+.hm-t a:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.hm-t .ic{font-size:24px;line-height:1}
+.hm-t b{font-family:Montserrat,sans-serif;font-size:.98em;margin-top:4px}
+.hm-t small{color:#c9cce8;font-size:.82em;line-height:1.3}
+.hm-t a.wa{background:#25D366;border-color:#25D366;color:#06301a}.hm-t a.wa small{color:#0b4a27}
+.hm-f{margin:14px 0 0;font-size:.85em;color:#b9bce0}
 </style>"""
 
 HOME_RUBRIQUES = [
-    ("🏗️", "XAMTABAX Ingénierie", "/xamtabax.html", "#B6E21E",
-     "Contrôle de devis (3 000 F), calculateur de briques et de ciment, suivi de chantier, même depuis l'étranger.", "Construire sans se faire avoir"),
-    ("🎓", "XAMXAM Academy", "/academy.html", "#13124A",
-     "Formations courtes avec attestation, même sans diplôme, et cours en ligne pour le BFEM et le Bac S.", "Apprendre un métier"),
-    ("🔑", "Kaay FAYE", "/kaay-faye.html", "#25D366",
-     "Pour les bailleurs : le loyer payé par Wave ou Orange Money, avec rappels, quittances et point du mois.", "Encaisser ses loyers"),
-    ("🔎", "Objets perdus et trouvés", "/objets-trouves.html", "#f59e0b",
-     "Annonces gratuites partout au Sénégal : cherchez un objet ou déclarez-le en 1 minute.", "Chercher ou déclarer"),
-    ("🌍", "Découvrir le Sénégal", "/decouvrir.html", "#0ea5e9",
-     "Lieux à visiter, lieux saints, cuisine, culture et boutiques.", "Voir la vitrine"),
+    ("🏗️", "XAMTABAX", "/xamtabax.html", "Construire sans se faire avoir : devis vérifié, calculateur"),
+    ("🎓", "XAMXAM Academy", "/academy.html", "Apprendre un métier, même sans diplôme"),
+    ("🔑", "Kaay FAYE", "/kaay-faye.html", "Bailleurs : le loyer payé par Wave ou Orange Money"),
+    ("🔎", "Objets trouvés", "/objets-trouves.html", "Chercher ou déclarer un objet perdu, gratuit"),
+    ("🌍", "Découvrir", "/decouvrir.html", "Lieux, cuisine et culture du Sénégal"),
 ]
 
 
 def index_page():
     title = "Kaay Xool – construire, apprendre, louer et retrouver au Sénégal"
-    desc = ("XAMTABAX : contrôle de devis par un ingénieur génie civil (3 000 F). XAMXAM Academy : formations avec attestation. "
-            "Kaay FAYE : loyers payés par Wave ou Orange Money. Et les annonces gratuites d'objets perdus et trouvés.")
-    cards = "".join(
-        f'<a class="hm-c" style="--c:{col}" href="{SITE_URL}{href}"><span class="ic">{ic}</span><h3>{e(t)}</h3>'
-        f'<p>{e(d)}</p><span class="go">{e(go)} →</span></a>'
-        for ic, t, href, col, d, go in HOME_RUBRIQUES)
-    return head(title, desc, "/", HOME_PROMO_CSS + HOME_CSS) + f"""<header class="hero">
+    desc = ("Kaay Xool réunit XAMTABAX (contrôle de devis par un ingénieur génie civil), XAMXAM Academy (formations avec attestation), "
+            "Kaay FAYE (loyers payés par Wave ou Orange Money) et les annonces gratuites d'objets perdus et trouvés.")
+    tiles = "".join(f'<a href="{SITE_URL}{href}"><span class="ic">{ic}</span><b>{e(t)}</b><small>{e(d)}</small></a>'
+                    for ic, t, href, d in HOME_RUBRIQUES)
+    tiles += (f'<a class="wa" href="https://wa.me/221768888000?text={quote("Bonjour Kaay Xool, j'ai une question.")}" rel="noopener">'
+              '<span class="ic">💬</span><b>Une question ?</b><small>WhatsApp 76 888 80 00</small></a>')
+    return head(title, desc, "/", HOME_CSS) + f"""<header class="hero hm">
   <div class="wrap">
     <div class="hero-top">
       <a href="{SITE_URL}/"><img class="logo" src="{SITE_URL}/assets/logo.png" alt="Kaay Xool" width="520" height="332"></a>
       <a class="ig" href="https://www.instagram.com/{INSTAGRAM}/" rel="noopener">@{INSTAGRAM}</a>
     </div>
-    <div class="hx-k">KAAY XOOL · XAMTABAX · XAMXAM ACADEMY · KAAY FAYE</div>
-    <h1>Construis <em id="hx-rot" class="hx-rot">sans te faire avoir</em>.<br>Apprends un métier.<br>Encaisse tes loyers. Retrouve ce que tu as perdu.</h1>
-    <p>Un ingénieur génie civil, 15 ans de chantiers, vérifie ton devis et tes quantités depuis Dakar. XAMXAM Academy forme aux métiers, même sans diplôme.</p>
-    <div class="hx-btns">
-      <a class="hx-b hx-y" href="https://wa.me/221768888000?text={quote('Bonjour XAMTABAX, je veux faire contrôler mon devis (DEVIS).')}" rel="noopener"><b>🧮 Vérifier mon devis</b><small>3 000 F · réponse sur WhatsApp</small></a>
-      <a class="hx-b hx-w" href="https://srzdsqyr.mychariow.online/prd_ui459won" rel="noopener"><b>📘 Guide des matériaux</b><small>2 000 F · PDF immédiat</small></a>
-      <a class="hx-b hx-l" href="{SITE_URL}/academy.html"><b>🎓 Apprendre un métier</b><small>Formations courtes + attestation</small></a>
-    </div>
+    <h1 class="hm-hi">Bienvenue sur <span>Kaay Xool</span> 👋</h1>
+    <p class="hm-ex">Ici, tout est au même endroit pour t'aider au Sénégal : construire ta maison sans te faire avoir, apprendre un métier, encaisser tes loyers sans courir, et retrouver ce que tu as perdu. Choisis ce dont tu as besoin :</p>
+    <nav class="hm-t" aria-label="Rubriques">{tiles}</nav>
+    <p class="hm-f">Kaay Xool · {EMAIL} · Instagram @{INSTAGRAM}</p>
   </div>
 </header>
-<main class="wrap">
-  <h2>Tout Kaay Xool en un coup d'œil</h2>
-  <p class="hm-intro">Choisis une rubrique : chacune a son onglet en haut de la page.</p>
-  <div class="hm-grid">{cards}</div>
-</main>
-{HOME_JS}
-""" + FOOTER
+</body>
+</html>
+"""
 
 
 def objets_page(rows):
