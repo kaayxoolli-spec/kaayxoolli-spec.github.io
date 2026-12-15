@@ -161,7 +161,7 @@ def headline(a):
 
 TABS = [("🏠 Accueil", "/", ("/",)),
         ("🔎 Objets trouvés", "/objets-trouves.html", ("/annonce/", "/objets-perdus/", "/objets-trouves")),
-        ("🏗️ XAMTABAX", "/xamtabax.html", ("/xamtabax",)),
+        ("🏗️ XAMTABAX", "/xamtabax.html", ("/xamtabax", "/guides")),
         ("🎓 XAMXAM Academy", "/academy.html", ("/academy",)),
         ("🔑 Kaay FAYE", "/kaay-faye.html", ("/kaay-faye",)),
         ("🌍 Découvrir", "/decouvrir.html", ("/decouvrir",))]
@@ -814,6 +814,7 @@ def xamtabax_page():
 </header>
 <main class="wrap">
   {home_promo()}
+  <a href="{SITE_URL}/guides.html" style="display:block;background:#B6E21E;color:#13124A;font-weight:800;border-radius:14px;padding:14px 18px;text-decoration:none;margin:18px 0">📘 Guides gratuits : ciment, fer, briques, fissures, ajouter un étage →</a>
   <h2>Nos offres</h2>
   <div class="xt-offres">{offres_html}</div>
   <h2>Nos services</h2>
@@ -1158,6 +1159,113 @@ document.getElementById('kf-form').addEventListener('submit',function(ev){
 """
 
 
+GUIDE_CSS = """<style>
+.gd-hero{background:#13124A;color:#fff;padding:30px 0 26px}
+.gd-hero h1{font-family:Montserrat,sans-serif;font-size:clamp(26px,6.5vw,42px);line-height:1.2;margin:6px 0 10px}
+.gd-ans{background:#B6E21E;color:#13124A;border-radius:14px;padding:14px 18px;font-weight:700;font-size:1.08em;max-width:720px}
+.gd main{max-width:760px}
+.gd-steps{counter-reset:s;list-style:none;padding:0}
+.gd-steps li{background:#F4F5FB;border-radius:12px;padding:12px 16px 12px 54px;margin:10px 0;position:relative;counter-increment:s}
+.gd-steps li:before{content:counter(s);position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:50%;background:#13124A;color:#B6E21E;font-weight:800;display:grid;place-items:center}
+.gd-warn{border-left:6px solid #f59e0b;background:#FFF7E6;border-radius:10px;padding:12px 16px;margin:18px 0}
+.gd-cta{display:block;text-align:center;background:#25D366;color:#06301a;font-weight:800;border-radius:14px;padding:16px;text-decoration:none;margin:22px 0;font-size:1.05em}
+.gd-more a{display:block;padding:10px 0;border-bottom:1px solid #e3e5f0;color:#13124A;font-weight:600;text-decoration:none}
+.gd-list a{display:block;background:#F4F5FB;border-radius:14px;padding:16px 18px;margin:10px 0;color:#13124A;text-decoration:none}
+.gd-list a b{display:block;font-size:1.05em}.gd-list a span{color:#4a4f6a;font-size:.92em}
+</style>"""
+
+GUIDES = [
+ {"slug": "sacs-ciment-dalle-4x4", "q": "Combien de sacs de ciment pour une dalle de 4 × 4 m ?",
+  "a": "Environ 17 sacs de 50 kg pour une dalle de 4 × 4 m et 15 cm d'épaisseur, 18 avec les pertes.",
+  "intro": "Le calcul se fait en trois étapes : le volume de béton, le dosage, puis le nombre de sacs.",
+  "steps": ["Volume : 4 × 4 × 0,15 = 2,4 m³ de béton.",
+            "Ciment : au dosage de 350 kg/m³, 2,4 × 350 = 840 kg.",
+            "Sacs : 840 ÷ 50 = 16,8, donc 17 sacs, et 18 en comptant les pertes.",
+            "Avec ça : environ 1 m³ de sable et 2 m³ de gravier."],
+  "warn": "Calcul indicatif, hors ferraillage. L'épaisseur et le dosage dépendent de ton plan et de l'usage de la dalle."},
+ {"slug": "fer-poteau-r1", "q": "Combien de fer pour un poteau de R+1 ?",
+  "a": "Environ 16,5 kg de fer pour un poteau courant de 20 × 20 cm et 3 m de haut.",
+  "intro": "Le ferraillage courant d'un poteau de R+1 : 4 fers de 12 et des cadres de 6 tous les 15 cm.",
+  "steps": ["Fers de 12 : 4 barres de 3,60 m (avec le recouvrement) = 14,4 m × 0,888 kg/m ≈ 13 kg.",
+            "Cadres de 6 : 21 cadres de 0,70 m = 14,7 m × 0,222 kg/m ≈ 3,5 kg.",
+            "Total : environ 16,5 kg par poteau, hors pertes."],
+  "warn": "Ce sont des valeurs courantes. La section et le fer exacts dépendent du sol, des charges et du plan : ils doivent être confirmés par une étude."},
+ {"slug": "briques-par-m2", "q": "Combien de briques de 15 pour 1 m² de mur ?",
+  "a": "12,5 briques de 40 × 20 cm par mètre carré de mur, soit environ 587 briques pour une chambre de 4 × 4 m.",
+  "intro": "Une brique de 40 × 20 cm couvre 0,08 m² de mur, joints compris.",
+  "steps": ["1 m² ÷ 0,08 m² = 12,5 briques par mètre carré.",
+            "Chambre de 4 × 4 m sur 3 m de haut : 16 m × 3 m = 48 m² de murs.",
+            "On retire la porte et la fenêtre (environ 3,3 m²) : il reste environ 44,7 m².",
+            "44,7 × 12,5 ≈ 559 briques, et environ 587 avec 5 % de casse."],
+  "warn": "Compte toujours 5 % de casse. Pour une maison entière, fais le calcul mur par mur."},
+ {"slug": "briques-cloture-20m", "q": "Combien de briques pour un mur de clôture de 20 m ?",
+  "a": "Environ 525 briques de 15 pour une clôture de 20 m de long sur 2 m de haut, casse comprise.",
+  "intro": "On calcule la surface du mur, puis on multiplie par 12,5 briques par mètre carré.",
+  "steps": ["Surface : 20 × 2 = 40 m².",
+            "Briques : 40 × 12,5 = 500 briques.",
+            "Avec 5 % de casse : 525 briques."],
+  "warn": "Sans les poteaux, les chaînages ni la fondation de la clôture, qui se calculent à part."},
+ {"slug": "fissure-mur-dangereuse", "q": "Fissure dans un mur : quand est-ce dangereux ?",
+  "a": "Les fissures fines dans l'enduit sont souvent sans gravité. Une fissure en escalier, en diagonale depuis un coin d'ouverture, sur un poteau ou qui s'élargit doit être vue par un ingénieur.",
+  "intro": "Voici les 4 cas à reconnaître.",
+  "steps": ["Fissures fines en toile d'araignée dans l'enduit : souvent dues au séchage, pas grave.",
+            "Fissure en escalier dans les briques : elle peut venir des fondations. Danger.",
+            "Fissure en diagonale qui part du coin d'une porte ou d'une fenêtre : danger.",
+            "Fissure sur un poteau, une poutre, ou qui s'élargit avec le temps : urgent, il faut un ingénieur."],
+  "warn": "Pour suivre une fissure, note sa largeur et prends une photo datée chaque semaine. Si elle grandit, n'attends pas."},
+ {"slug": "ajouter-un-etage", "q": "Peut-on ajouter un étage sur une maison existante ?",
+  "a": "Oui, mais seulement si les fondations et les poteaux ont été calculés pour supporter cet étage. Sans étude, c'est dangereux.",
+  "intro": "Les fondations et les poteaux sont dimensionnés pour un nombre précis d'étages. En ajouter sans vérifier, c'est leur faire porter plus que prévu.",
+  "steps": ["Retrouver les plans d'origine : pour combien d'étages la maison a-t-elle été prévue ?",
+            "Vérifier la taille des fondations et des poteaux, et le fer qu'ils contiennent.",
+            "Contrôler les fissures existantes.",
+            "Faire valider le projet par un ingénieur avant de commencer."],
+  "warn": "Si personne ne peut dire pour combien d'étages la maison a été calculée, on ne monte pas."},
+]
+
+
+def guide_page(g, others):
+    path = f"/guides/{g['slug']}.html"
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": g["q"], "acceptedAnswer": {"@type": "Answer", "text": g["a"] + " " + " ".join(g["steps"])}}]}
+    extra = GUIDE_CSS + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    steps = "".join(f"<li>{e(s)}</li>" for s in g["steps"])
+    more = "".join(f'<a href="{SITE_URL}/guides/{o["slug"]}.html">{e(o["q"])} →</a>' for o in others)
+    wa = "https://wa.me/221768888000?text=" + quote("DEVIS – Bonjour XAMTABAX, j'ai lu le guide « " + g["q"] + " » et je veux faire vérifier mon devis.")
+    return head(g["q"] + " | XAMTABAX", g["a"], path, extra) + f"""<div class="gd">
+<header class="gd-hero"><div class="wrap">
+  <p class="crumb"><a href="{SITE_URL}/guides.html" style="color:#d6d8f0">← Guides de construction</a></p>
+  <h1>{e(g['q'])}</h1>
+  <div class="gd-ans">{e(g['a'])}</div>
+</div></header>
+<main class="wrap">
+  <h2>Le calcul, étape par étape</h2>
+  <p>{e(g['intro'])}</p>
+  <ol class="gd-steps">{steps}</ol>
+  <div class="gd-warn">⚠️ {e(g['warn'])}</div>
+  <a class="gd-cta" href="{wa}" rel="noopener">📲 Fais vérifier ton devis par un ingénieur : écris DEVIS au 76 888 80 00</a>
+  <p>Tu peux aussi faire tes propres calculs avec le <a href="{SITE_URL}/xamtabax.html">calculateur de matériaux gratuit</a>.</p>
+  <h2>Autres questions</h2>
+  <div class="gd-more">{more}</div>
+</main></div>
+""" + FOOTER
+
+
+def guides_index():
+    items = "".join(f'<a href="{SITE_URL}/guides/{g["slug"]}.html"><b>{e(g["q"])}</b><span>{e(g["a"])}</span></a>' for g in GUIDES)
+    return head("Guides de construction au Sénégal : calculs et conseils | XAMTABAX",
+                "Réponses simples d'un ingénieur génie civil : ciment, fer, briques, fissures, ajouter un étage. Calculs étape par étape.",
+                "/guides.html", GUIDE_CSS) + f"""<div class="gd">
+<header class="gd-hero"><div class="wrap">
+  <h1>Guides de construction</h1>
+  <div class="gd-ans">Les réponses d'un ingénieur aux questions que tout le monde se pose sur son chantier.</div>
+</div></header>
+<main class="wrap"><div class="gd-list">{items}</div>
+<a class="gd-cta" href="https://wa.me/221768888000?text={quote('DEVIS – Bonjour XAMTABAX, je veux faire vérifier mon devis.')}" rel="noopener">📲 Un devis à vérifier ? Écris DEVIS au 76 888 80 00</a>
+</main></div>
+""" + FOOTER
+
+
 def main():
     rows = read_rows()
     if OUT.exists():
@@ -1171,6 +1279,10 @@ def main():
     (OUT / "xamtabax.html").write_text(xamtabax_page(), encoding="utf-8")
     (OUT / "academy.html").write_text(academy_page(), encoding="utf-8")
     (OUT / "kaay-faye.html").write_text(kaayfaye_page(), encoding="utf-8")
+    (OUT / "guides").mkdir(exist_ok=True)
+    (OUT / "guides.html").write_text(guides_index(), encoding="utf-8")
+    for g in GUIDES:
+        (OUT / "guides" / f"{g['slug']}.html").write_text(guide_page(g, [o for o in GUIDES if o is not g][:4]), encoding="utf-8")
     (OUT / "xamtabax-afrique.html").write_text(xamtabax_afrique_page(), encoding="utf-8")
     for f in ("japp.html", "japp-hors-ligne.html", "japp-confidentialite.html", "bokkyoon.html", "bokkyoon-sw.js", "bokkyoon-hors-ligne.html", "bokkyoon-confidentialite.html"):
         shutil.copy(ROOT / "pages" / f, OUT / f)
@@ -1189,9 +1301,11 @@ def main():
             f"  <url><loc>{SITE_URL}/xamtabax.html</loc></url>",
             f"  <url><loc>{SITE_URL}/academy.html</loc></url>",
             f"  <url><loc>{SITE_URL}/kaay-faye.html</loc></url>",
+            f"  <url><loc>{SITE_URL}/guides.html</loc></url>",
             f"  <url><loc>{SITE_URL}/xamtabax-afrique.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon-confidentialite.html</loc></url>"] + [
+        f"  <url><loc>{SITE_URL}/guides/{g['slug']}.html</loc></url>" for g in GUIDES] + [
         f"  <url><loc>{SITE_URL}/objets-perdus/{slug(v)}.html</loc></url>" for v in villes] + [
         f"  <url><loc>{SITE_URL}/annonce/{e(a['ref'])}.html</loc></url>" for a in rows]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
