@@ -164,6 +164,7 @@ TABS = [("🏠 Accueil", "/", ("/",)),
         ("🏗️ XAMTABAX", "/xamtabax.html", ("/xamtabax", "/guides")),
         ("🎓 XAMXAM Academy", "/academy.html", ("/academy",)),
         ("🔑 Kaay FAYE", "/kaay-faye.html", ("/kaay-faye",)),
+        ("📢 Annonces", "/annonces.html", ("/annonces",)),
         ("🌍 Découvrir", "/decouvrir.html", ("/decouvrir",))]
 
 
@@ -442,6 +443,7 @@ HOME_RUBRIQUES = [
     ("🎓", "XAMXAM Academy", "/academy.html", "Apprendre un métier, même sans diplôme"),
     ("🔑", "Kaay FAYE", "/kaay-faye.html", "Bailleurs : le loyer payé par Wave ou Orange Money"),
     ("🔎", "Objets trouvés", "/objets-trouves.html", "Chercher ou déclarer un objet perdu, gratuit"),
+    ("📢", "Annonces", "/annonces.html", "Bons plans et pub pour ton entreprise"),
     ("🌍", "Découvrir", "/decouvrir.html", "Lieux, cuisine et culture du Sénégal"),
 ]
 
@@ -1266,6 +1268,80 @@ def guides_index():
 """ + FOOTER
 
 
+PUB_CSS = """<style>
+.pb-hero{background:#13124A;color:#fff;padding:30px 0 24px}
+.pb-hero h1{font-family:Montserrat,sans-serif;font-size:clamp(28px,7vw,46px);margin:4px 0 10px}
+.pb-hero h1 span{color:#B6E21E}
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:10px 0 26px}
+.pb-ad{background:#fff;border:2px solid #e3e5f0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:#13124A;text-decoration:none}
+.pb-ad .tag{align-self:flex-start;background:#B6E21E;color:#13124A;font-weight:800;font-size:.75em;border-radius:999px;padding:3px 10px}
+.pb-ad b{font-size:1.08em}.pb-ad p{margin:0;color:#4a4f6a;flex:1}.pb-ad .go{font-weight:800;color:#1E7B3A}
+.pb-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;padding:0;list-style:none}
+.pb-why li{background:#F4F5FB;border-radius:12px;padding:12px 14px}
+.pb-form{background:#fff;border:2px solid #13124A;border-radius:16px;padding:20px;display:grid;gap:14px;max-width:640px;margin:16px 0 28px}
+.pb-form label{display:grid;gap:6px;font-weight:600;color:#13124A}
+.pb-form input,.pb-form select,.pb-form textarea{font:inherit;padding:11px 12px;border:1.5px solid #b9bdd6;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}
+.pb-form button{font:inherit;font-weight:800;background:#25D366;color:#06301a;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.pb-note{font-size:.9em;color:#5d6278}
+</style>"""
+
+PUB_ADS = [
+ ("XAMTABAX", "Fais vérifier ton devis de construction", "Un ingénieur génie civil contrôle les quantités et les prix de ton devis : 3 000 F.", "/xamtabax.html"),
+ ("XAMTABAX", "Guide « Liste des matériaux » à 2 000 F", "Tout ce qu'il faut acheter pour construire, étape par étape.", "https://srzdsqyr.mychariow.online/prd_ui459won"),
+ ("XAMXAM ACADEMY", "Apprends un métier avec attestation", "Formations courtes, même sans diplôme, et cours BFEM / Bac S.", "/academy.html"),
+ ("KAAY FAYE", "Bailleurs : encaissez vos loyers sans courir", "Paiement Wave ou Orange Money, rappels et quittances. 2 mois gratuits.", "/kaay-faye.html"),
+ ("SECOTRAMI", "Travaux, aménagement et équipement", "Entreprise de travaux multiservices : bâtiment, réparations, équipements.", "/xamtabax.html"),
+]
+
+
+def pub_page():
+    title = "Annonces et publicité au Sénégal | Kaay Xool"
+    desc = ("Les annonces de Kaay Xool et de ses partenaires. Entreprises, boutiques, artisans : faites connaître "
+            "votre activité auprès de notre public au Sénégal et dans la diaspora.")
+    ads = ""
+    for tag, t, d, href in PUB_ADS:
+        url = href if href.startswith("http") else SITE_URL + href
+        ads += f'<a class="pb-ad" href="{url}"><span class="tag">{e(tag)}</span><b>{e(t)}</b><p>{e(d)}</p><span class="go">Voir →</span></a>'
+    js = """<script>
+document.getElementById('pb-form').addEventListener('submit',function(ev){ev.preventDefault();
+var f=ev.target,err=document.getElementById('pb-err');
+var n=f.nom.value.trim(),a=f.act.value.trim(),t=f.tel.value.trim();
+if(!n||!a||!t){err.textContent='Merci de remplir le nom, l\\'activité et le téléphone.';return;}
+err.textContent='';
+var m='PUB – Bonjour Kaay Xool, je veux faire une annonce sur le site.\\nNom / entreprise : '+n+'\\nActivité : '+a+'\\nTéléphone : '+t+'\\nType : '+f.type.value+(f.msg.value.trim()?'\\nMessage : '+f.msg.value.trim():'');
+window.location.href='https://wa.me/221768888000?text='+encodeURIComponent(m);});
+</script>"""
+    return head(title, desc, "/annonces.html", PUB_CSS) + f"""<header class="pb-hero"><div class="wrap">
+  <h1>Annonces &amp; <span>publicité</span></h1>
+  <p>Les bons plans de Kaay Xool et de ses partenaires. Tu as une entreprise, une boutique ou un savoir-faire ? Fais-toi connaître ici.</p>
+  <a class="kf-cta" href="#publier" style="display:inline-block;background:#25D366;color:#06301a;font-weight:800;border-radius:12px;padding:12px 18px;text-decoration:none">📢 Publier mon annonce</a>
+</div></header>
+<main class="wrap">
+  <h2>Les annonces du moment</h2>
+  <div class="pb-grid">{ads}</div>
+  <h2>Pourquoi faire sa pub ici</h2>
+  <ul class="pb-why">
+    <li>👀 Un public qui construit, loue et achète au Sénégal</li>
+    <li>✈️ La diaspora qui cherche des partenaires de confiance</li>
+    <li>📱 Relais possible sur nos vidéos TikTok (plus de 4 000 abonnés)</li>
+    <li>💬 Les clients te contactent directement sur WhatsApp</li>
+  </ul>
+  <h2 id="publier">Publier mon annonce</h2>
+  <form id="pb-form" class="pb-form" novalidate>
+    <label>Nom ou entreprise<input name="nom" required></label>
+    <label>Activité<input name="act" placeholder="Ex. : quincaillerie, menuiserie, location de voiture…" required></label>
+    <label>Téléphone (WhatsApp)<input name="tel" type="tel" inputmode="tel" required></label>
+    <label>Type d'annonce<select name="type"><option>Annonce sur le site</option><option>Annonce + vidéo TikTok</option><option>Je veux d'abord des informations</option></select></label>
+    <label>Message (facultatif)<textarea name="msg" rows="3"></textarea></label>
+    <p id="pb-err" class="kf-err" role="alert" style="color:#b3261e;font-weight:600;margin:0"></p>
+    <button type="submit">💬 Envoyer sur WhatsApp</button>
+    <p class="pb-note">Le bouton ouvre WhatsApp avec ton message déjà écrit. Le site ne garde aucune donnée. Nous te répondons avec les conditions et les prix.</p>
+  </form>
+</main>
+{js}
+""" + FOOTER
+
+
 def main():
     rows = read_rows()
     if OUT.exists():
@@ -1279,6 +1355,7 @@ def main():
     (OUT / "xamtabax.html").write_text(xamtabax_page(), encoding="utf-8")
     (OUT / "academy.html").write_text(academy_page(), encoding="utf-8")
     (OUT / "kaay-faye.html").write_text(kaayfaye_page(), encoding="utf-8")
+    (OUT / "annonces.html").write_text(pub_page(), encoding="utf-8")
     (OUT / "guides").mkdir(exist_ok=True)
     (OUT / "guides.html").write_text(guides_index(), encoding="utf-8")
     for g in GUIDES:
@@ -1302,6 +1379,7 @@ def main():
             f"  <url><loc>{SITE_URL}/academy.html</loc></url>",
             f"  <url><loc>{SITE_URL}/kaay-faye.html</loc></url>",
             f"  <url><loc>{SITE_URL}/guides.html</loc></url>",
+            f"  <url><loc>{SITE_URL}/annonces.html</loc></url>",
             f"  <url><loc>{SITE_URL}/xamtabax-afrique.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon.html</loc></url>",
             f"  <url><loc>{SITE_URL}/bokkyoon-confidentialite.html</loc></url>"] + [
