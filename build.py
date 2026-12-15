@@ -443,7 +443,7 @@ HOME_RUBRIQUES = [
     ("🎓", "XAMXAM Academy", "/academy.html", "Apprendre un métier, même sans diplôme"),
     ("🔑", "Kaay FAYE", "/kaay-faye.html", "Bailleurs : le loyer payé par Wave ou Orange Money"),
     ("🔎", "Objets trouvés", "/objets-trouves.html", "Chercher ou déclarer un objet perdu, gratuit"),
-    ("📢", "Annonces", "/annonces.html", "Bons plans et pub pour ton entreprise"),
+    ("📢", "Annonces & vidéos pub", "/annonces.html", "Fais connaître ton entreprise, commande ta vidéo"),
     ("🌍", "Découvrir", "/decouvrir.html", "Lieux, cuisine et culture du Sénégal"),
 ]
 
@@ -1314,11 +1314,16 @@ window.location.href='https://wa.me/221768888000?text='+encodeURIComponent(m);})
     return head(title, desc, "/annonces.html", PUB_CSS) + f"""<header class="pb-hero"><div class="wrap">
   <h1>Annonces &amp; <span>publicité</span></h1>
   <p>Les bons plans de Kaay Xool et de ses partenaires. Tu as une entreprise, une boutique ou un savoir-faire ? Fais-toi connaître ici.</p>
-  <a class="kf-cta" href="#publier" style="display:inline-block;background:#25D366;color:#06301a;font-weight:800;border-radius:12px;padding:12px 18px;text-decoration:none">📢 Publier mon annonce</a>
+  <a class="kf-cta" href="#publier" style="display:inline-block;background:#25D366;color:#06301a;font-weight:800;border-radius:12px;padding:12px 18px;text-decoration:none;margin:4px 8px 0 0">📢 Publier mon annonce</a><a href="https://wa.me/221768888000?text={quote('VIDEO – Bonjour Kaay Xool, je veux une vidéo publicitaire pour mon produit / mon entreprise.')}" rel="noopener" style="display:inline-block;border:2px solid #B6E21E;color:#fff;font-weight:800;border-radius:12px;padding:10px 16px;text-decoration:none;margin:4px 0 0">🎬 Commander une vidéo pub</a>
 </div></header>
 <main class="wrap">
   <h2>Les annonces du moment</h2>
   <div class="pb-grid">{ads}</div>
+  <div style="background:#0f3d24;color:#fff;border-radius:18px;padding:20px 20px 18px;margin:6px 0 26px">
+    <h2 style="color:#B6E21E;margin-top:0">🎬 Une vidéo pub pour ton produit</h2>
+    <p style="margin:0 0 12px">Nous créons des vidéos verticales pour TikTok, WhatsApp et Facebook : ton produit au centre, ses avantages un par un, une voix off et un bouton pour commander. Idéal pour les boutiques, les marques et les vendeurs en ligne.</p>
+    <a href="https://wa.me/221768888000?text={quote('VIDEO – Bonjour Kaay Xool, je veux une vidéo publicitaire comme celles que vous créez pour mon produit / mon entreprise.')}" rel="noopener" style="display:inline-block;background:#25D366;color:#06301a;font-weight:800;border-radius:12px;padding:13px 18px;text-decoration:none">🎬 Je veux une vidéo comme ça</a>
+  </div>
   <h2>Pourquoi faire sa pub ici</h2>
   <ul class="pb-why">
     <li>👀 Un public qui construit, loue et achète au Sénégal</li>
@@ -1331,7 +1336,7 @@ window.location.href='https://wa.me/221768888000?text='+encodeURIComponent(m);})
     <label>Nom ou entreprise<input name="nom" required></label>
     <label>Activité<input name="act" placeholder="Ex. : quincaillerie, menuiserie, location de voiture…" required></label>
     <label>Téléphone (WhatsApp)<input name="tel" type="tel" inputmode="tel" required></label>
-    <label>Type d'annonce<select name="type"><option>Annonce sur le site</option><option>Annonce + vidéo TikTok</option><option>Je veux d'abord des informations</option></select></label>
+    <label>Type d'annonce<select name="type"><option>Annonce sur le site</option><option>Annonce + vidéo TikTok</option><option>Vidéo publicitaire pour mon produit</option><option>Je veux d'abord des informations</option></select></label>
     <label>Message (facultatif)<textarea name="msg" rows="3"></textarea></label>
     <p id="pb-err" class="kf-err" role="alert" style="color:#b3261e;font-weight:600;margin:0"></p>
     <button type="submit">💬 Envoyer sur WhatsApp</button>
